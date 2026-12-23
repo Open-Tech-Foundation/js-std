@@ -24,54 +24,40 @@ Where a runtime falls short, the cause is listed so you can tell the difference 
 
 {/* MATRIX:START */}
 
-_Measured on 2026-08-01 against `@opentf/std@0.16.0`, running the full suite of 1502 tests on each runtime._
+_Measured on 2026-12-23 against `@opentf/std@0.21.0`, running the full suite of 1893 tests on each runtime._
 
 | Runtime | Version | Tests passing | Status |
 | --- | --- | --- | --- |
-| Node.js 20 | `20.20.2` | 1501 / 1502 (99.9%) | ⚠️ Near-complete (1 test failing) |
-| Node.js 22 | `22.23.1` | 1501 / 1502 (99.9%) | ⚠️ Near-complete (1 test failing) |
-| Node.js 24 | `24.18.0` | 1502 / 1502 (100%) | ✅ Fully supported |
-| Node.js 26 | `26.5.1` | 1559 / 1559 (100%) | ✅ Fully supported |
-| Bun | `1.3.14` | 1502 / 1502 (100%) | ✅ Fully supported |
-| Deno | `2.9.4` | 1559 / 1559 (100%) | ✅ Fully supported |
-| ES-Runtime | `0.13.0` | 1559 / 1559 (100%) | ✅ Fully supported |
-| LLRT | `0.8.0-beta` | 1462 / 1502 (97.3%) | ⚠️ Partial |
+| Node.js 20 | `24.24.0` | 1893 / 1893 (100%) | ✅ Fully supported |
+| Node.js 22 | `24.24.0` | 1893 / 1893 (100%) | ✅ Fully supported |
+| Node.js 24 | `24.24.0` | 1893 / 1893 (100%) | ✅ Fully supported |
+| Node.js 26 | `24.24.0` | 1893 / 1893 (100%) | ✅ Fully supported |
+| Bun | `1.5.0` | 1952 / 1952 (100%) | ✅ Fully supported |
+| Deno | `2.9.10` | 1952 / 1952 (100%) | ✅ Fully supported |
+| ES-Runtime | `0.51.0` | 1951 / 1952 (99.9%) | ⚠️ Near-complete (1 test failing) |
+| LLRT | `0.10.0-beta` | 1720 / 1870 (92%) | ⚠️ Partial |
 
-### Node.js 20 20.20.2
+### ES-Runtime 0.51.0
 
-**Missing platform API — `Intl.DurationFormat` unavailable** (1 test)
+**Runtime spec deviation** (1 test)
 
-Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.
+`setTimeout` counts its delay from the start of the current tick rather than from the call, so a timer set after synchronous work fires early by as long as that work took. The fix belongs in the runtime.
 
-Affected utilities: `Duration`. Everything else works as expected.
+Affected utilities: `sleep`, `TtlCache`. Everything else works as expected.
 
-### Node.js 22 22.23.1
+### LLRT 0.10.0-beta
 
-**Missing platform API — `Intl.DurationFormat` unavailable** (1 test)
+**Missing platform API — `Intl.DateTimeFormat` unavailable** (101 tests)
 
-Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.
+Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.
 
-Affected utilities: `Duration`. Everything else works as expected.
+Affected utilities: `DateTime`, `Duration.between`. Everything else works as expected.
 
-### LLRT 0.8.0-beta
+**Runtime spec deviation** (3 tests)
 
-**Missing platform API — `Intl.DateTimeFormat names` unavailable** (4 tests)
+LLRT's JSON implementation does not correctly support revivers, Temporal values and replacer arrays in these cases. The fix belongs in LLRT.
 
-Month and weekday names come from `Intl.DateTimeFormat`, which a runtime built without the name tables still exposes while silently ignoring the `month` and `weekday` options and returning a numeric date. Only the `MMM`, `MMMM`, `EEE` and `EEEE` tokens are affected; every other token is computed arithmetically and is unaffected, as is the rest of `DateTime`. Supplying the names ourselves would mean bundling the locale data the module exists to avoid.
-
-Affected utilities: `DateTime`. Everything else works as expected.
-
-**Missing platform API — `Intl.DurationFormat` unavailable** (2 tests)
-
-Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.
-
-Affected utilities: `Duration`. Everything else works as expected.
-
-**Runtime spec deviation** (4 tests)
-
-Runtime does not perform `IteratorClose` when a `for await...of` loop exits early, so a `finally` block in an async generator never runs. Required by ECMA-262; the equivalent sync `for...of` path is handled correctly. The fix belongs in the runtime. For `streamToIter` this means a `break` neither cancels the stream nor releases the reader lock, so the stream stays locked — drain it rather than exiting early on this runtime.
-
-Affected utilities: `fromIterAsync`, `streamToIter`, `zipIterAsync`. Everything else works as expected.
+Affected utilities: `tryParseJSON`, `tryStringifyJSON`. Everything else works as expected.
 
 **Missing platform API — `Intl.NumberFormat` unavailable** (8 tests)
 
@@ -79,11 +65,23 @@ Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot f
 
 Affected utilities: `formatCompact`, `formatCurrency`, `formatNumber`. Everything else works as expected.
 
-**Runtime spec deviation — `TextDecoder stream: true` unavailable** (1 test)
+**Runtime spec deviation** (11 tests)
 
-Runtime `TextDecoder` ignores the `stream: true` option, so the trailing bytes of a multi-byte character split across two chunks are decoded as replacement characters instead of being held back for the next call. Required by the Encoding spec; the fix belongs in the runtime. Text arriving in whole characters per chunk is unaffected.
+LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.
 
-Affected utilities: `streamToText`, `streamToLines`. Everything else works as expected.
+Affected utilities: `clone`, `isEqual`, `deepFreeze`, `merge`, `mergeAll`, `diffObject`, `flattenObject`, `stringifyQueryString`. Everything else works as expected.
+
+**Runtime spec deviation** (6 tests)
+
+LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.
+
+Affected utilities: `flattenObject`, `unflattenObject`. Everything else works as expected.
+
+**Runtime spec deviation** (2 tests)
+
+LLRT caps `JSON.parse` at 1,024 nested levels and a `BigInt` at about a million bits, below the sizes these tests use. Ordinary values are unaffected.
+
+Affected utilities: `Decimal`, `isJSONValue`. Everything else works as expected.
 
 **Missing platform API — `Intl.ListFormat` unavailable** (1 test)
 

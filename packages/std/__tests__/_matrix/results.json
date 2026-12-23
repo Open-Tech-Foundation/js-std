@@ -1,22 +1,23 @@
 {
-  "generatedAt": "2026-08-01",
+  "generatedAt": "2026-12-23",
   "package": "@opentf/std",
-  "version": "0.16.0",
+  "version": "0.21.0",
   "runtimes": [
     {
       "id": "node20",
       "label": "Node.js 20",
-      "version": "20.20.2",
-      "status": "partial",
-      "passed": 1501,
-      "failed": 1,
-      "total": 1502,
-      "percent": 99.9,
+      "version": "24.24.0",
+      "status": "pass",
+      "passed": 1893,
+      "failed": 0,
+      "total": 1893,
+      "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
-        "Intl.DurationFormat": false,
+        "Intl.DurationFormat": true,
         "Intl.RelativeTimeFormat": true,
         "crypto.getRandomValues": true,
         "crypto.randomUUID": true,
@@ -29,31 +30,23 @@
         "WeakRef": true,
         "Proxy": true
       },
-      "failures": [
-        {
-          "title": "Duration.toLocaleString > lets an explicit secondsDisplay win",
-          "message": "expected '0 sec' to be '' // Object.is equality",
-          "category": "missing-capability",
-          "reason": "Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.",
-          "requires": "Intl.DurationFormat",
-          "affects": ["Duration"]
-        }
-      ]
+      "failures": []
     },
     {
       "id": "node22",
       "label": "Node.js 22",
-      "version": "22.23.1",
-      "status": "partial",
-      "passed": 1501,
-      "failed": 1,
-      "total": 1502,
-      "percent": 99.9,
+      "version": "24.24.0",
+      "status": "pass",
+      "passed": 1893,
+      "failed": 0,
+      "total": 1893,
+      "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
-        "Intl.DurationFormat": false,
+        "Intl.DurationFormat": true,
         "Intl.RelativeTimeFormat": true,
         "crypto.getRandomValues": true,
         "crypto.randomUUID": true,
@@ -66,28 +59,20 @@
         "WeakRef": true,
         "Proxy": true
       },
-      "failures": [
-        {
-          "title": "Duration.toLocaleString > lets an explicit secondsDisplay win",
-          "message": "expected '0 sec' to be '' // Object.is equality",
-          "category": "missing-capability",
-          "reason": "Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.",
-          "requires": "Intl.DurationFormat",
-          "affects": ["Duration"]
-        }
-      ]
+      "failures": []
     },
     {
       "id": "node24",
       "label": "Node.js 24",
-      "version": "24.18.0",
+      "version": "24.24.0",
       "status": "pass",
-      "passed": 1502,
+      "passed": 1893,
       "failed": 0,
-      "total": 1502,
+      "total": 1893,
       "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
         "Intl.DurationFormat": true,
@@ -108,14 +93,15 @@
     {
       "id": "node26",
       "label": "Node.js 26",
-      "version": "26.5.1",
+      "version": "24.24.0",
       "status": "pass",
-      "passed": 1559,
+      "passed": 1893,
       "failed": 0,
-      "total": 1559,
+      "total": 1893,
       "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
         "Intl.DurationFormat": true,
@@ -136,14 +122,15 @@
     {
       "id": "bun",
       "label": "Bun",
-      "version": "1.3.14",
+      "version": "1.5.0",
       "status": "pass",
-      "passed": 1502,
+      "passed": 1952,
       "failed": 0,
-      "total": 1502,
+      "total": 1952,
       "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
         "Intl.DurationFormat": true,
@@ -164,14 +151,15 @@
     {
       "id": "deno",
       "label": "Deno",
-      "version": "2.9.4",
+      "version": "2.9.10",
       "status": "pass",
-      "passed": 1559,
+      "passed": 1952,
       "failed": 0,
-      "total": 1559,
+      "total": 1952,
       "percent": 100,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
         "Intl.DurationFormat": true,
@@ -192,14 +180,15 @@
     {
       "id": "esrun",
       "label": "ES-Runtime",
-      "version": "0.13.0",
-      "status": "pass",
-      "passed": 1559,
-      "failed": 0,
-      "total": 1559,
-      "percent": 100,
+      "version": "0.51.0",
+      "status": "partial",
+      "passed": 1951,
+      "failed": 1,
+      "total": 1952,
+      "percent": 99.9,
       "capabilities": {
         "Intl.Segmenter": true,
+        "Intl.DateTimeFormat": true,
         "Intl.DateTimeFormat names": true,
         "Intl.NumberFormat": true,
         "Intl.DurationFormat": true,
@@ -215,19 +204,29 @@
         "WeakRef": true,
         "Proxy": true
       },
-      "failures": []
+      "failures": [
+        {
+          "title": "TtlCache > expires an entry once its lifetime passes",
+          "message": "expected 1 to be undefined",
+          "category": "runtime-deviation",
+          "reason": "`setTimeout` counts its delay from the start of the current tick rather than from the call, so a timer set after synchronous work fires early by as long as that work took. The fix belongs in the runtime.",
+          "requires": null,
+          "affects": ["sleep", "TtlCache"]
+        }
+      ]
     },
     {
       "id": "llrt",
       "label": "LLRT",
-      "version": "0.8.0-beta",
+      "version": "0.10.0-beta",
       "status": "partial",
-      "passed": 1462,
-      "failed": 40,
-      "total": 1502,
-      "percent": 97.3,
+      "passed": 1720,
+      "failed": 152,
+      "total": 1870,
+      "percent": 92,
       "capabilities": {
         "Intl.Segmenter": false,
+        "Intl.DateTimeFormat": false,
         "Intl.DateTimeFormat names": false,
         "Intl.NumberFormat": false,
         "Intl.DurationFormat": false,
@@ -245,72 +244,840 @@
       },
       "failures": [
         {
+          "title": "DateTime (intl backend) > comparison",
+          "message": "describe body threw: DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > formatting",
+          "message": "describe body threw: DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > parses an ISO date",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > parses a full ISO date-time",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > honours an explicit offset",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > honours a bracketed zone",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > accepts epoch milliseconds, Date and DateTime",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > rezones an existing instance without moving the instant",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > accepts a fields object",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > defaults to the current time",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > normalises the 24:00 end-of-day marker",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > clamps the day to the length of the month",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > rejects malformed and out-of-range input",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > construction > is immutable",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > reports the offset in force",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > tracks a DST change across the year",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > withTimeZone keeps the instant and moves the clock",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > resolves a DST gap forward by default",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > honours earlier/later/reject across a gap",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > resolves an ambiguous overlap to the earlier instant",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > time zones > handles a 30-minute DST shift",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > adds and subtracts exact units",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > adds calendar units",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > clamps month overflow",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > handles negative month arithmetic across a year boundary",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > keeps the wall clock when adding a day across a DST boundary",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > keeps the instant when adding exact hours across a DST boundary",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > applies calendar units before exact units",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > rejects fractional calendar units",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > arithmetic > with replaces fields and clamps",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > truncation > startOf",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
           "title": "DateTime (intl backend) > truncation > startOf week lands on Monday",
-          "message": "expected '2026-07-27 ' to be '2026-07-27 Mon' // Object.is equality",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
           "category": "missing-capability",
-          "reason": "Month and weekday names come from `Intl.DateTimeFormat`, which a runtime built without the name tables still exposes while silently ignoring the `month` and `weekday` options and returning a numeric date. Only the `MMM`, `MMMM`, `EEE` and `EEEE` tokens are affected; every other token is computed arithmetically and is unaffected, as is the rest of `DateTime`. Supplying the names ourselves would mean bundling the locale data the module exists to avoid.",
-          "requires": "Intl.DateTimeFormat names",
-          "affects": ["DateTime"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "DateTime (intl backend) > formatting > renders every token",
-          "message": "expected '7/' to be 'July' // Object.is equality",
+          "title": "DateTime (intl backend) > truncation > endOf returns the last millisecond",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
           "category": "missing-capability",
-          "reason": "Month and weekday names come from `Intl.DateTimeFormat`, which a runtime built without the name tables still exposes while silently ignoring the `month` and `weekday` options and returning a numeric date. Only the `MMM`, `MMMM`, `EEE` and `EEEE` tokens are affected; every other token is computed arithmetically and is unaffected, as is the rest of `DateTime`. Supplying the names ourselves would mean bundling the locale data the module exists to avoid.",
-          "requires": "Intl.DateTimeFormat names",
-          "affects": ["DateTime"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "DateTime (intl backend) > formatting > emits quoted text literally",
-          "message": "expected 'on ' to be 'on Wednesday' // Object.is equality",
+          "title": "DateTime (intl backend) > truncation > endOf day is correct on a 23-hour DST day",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
           "category": "missing-capability",
-          "reason": "Month and weekday names come from `Intl.DateTimeFormat`, which a runtime built without the name tables still exposes while silently ignoring the `month` and `weekday` options and returning a numeric date. Only the `MMM`, `MMMM`, `EEE` and `EEEE` tokens are affected; every other token is computed arithmetically and is unaffected, as is the rest of `DateTime`. Supplying the names ourselves would mean bundling the locale data the module exists to avoid.",
-          "requires": "Intl.DateTimeFormat names",
-          "affects": ["DateTime"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "DateTime (intl backend) > formatting > localises names only",
-          "message": "expected '7/' to be 'juillet' // Object.is equality",
+          "title": "DateTime (intl backend) > truncation > rejects an unknown unit",
+          "message": "expected error to be instance of RangeError",
           "category": "missing-capability",
-          "reason": "Month and weekday names come from `Intl.DateTimeFormat`, which a runtime built without the name tables still exposes while silently ignoring the `month` and `weekday` options and returning a numeric date. Only the `MMM`, `MMMM`, `EEE` and `EEEE` tokens are affected; every other token is computed arithmetically and is unaffected, as is the rest of `DateTime`. Supplying the names ourselves would mean bundling the locale data the module exists to avoid.",
-          "requires": "Intl.DateTimeFormat names",
-          "affects": ["DateTime"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "DateTime (intl backend) > formatting > toLocaleString respects the zone",
-          "message": "expected '7/29/2026' to contain 'July'",
+          "title": "DateTime (intl backend) > calendar fields > day of week, day of year and leap years",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
           "category": "missing-capability",
-          "reason": "Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.",
-          "requires": "Intl.DurationFormat",
-          "affects": ["Duration"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime (intl backend) > calendar fields > ISO week numbering",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration arithmetic > adds calendar units against an anchor",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration arithmetic > re-measures from the anchor rather than adding fields",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration arithmetic > resolves calendar arithmetic where month lengths differ",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration comparison > compares calendar durations against an anchor",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > measures forwards and backwards",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > returns zero for the same instant",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > defaults to days as the coarsest unit",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > honours largestUnit",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > counts a DST day as one day, not 23 or 25 hours",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > round-trips through DateTime.add",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > rejects a non-DateTime",
+          "message": "expected error to be instance of TypeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.between > rejects an unknown largestUnit",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration with DateTime > DateTime.add accepts a Duration instance",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration with DateTime > DateTime.subtract accepts a Duration instance",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration with DateTime > subtracting a Duration is the inverse of adding it",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.total > measures days as exact time only against an anchor",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.total > measures a month against the month it actually spans",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.total > returns a fraction of the unit that actually follows",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.total > measures backwards",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.total > agrees with between over the same span",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.round > rounds calendar units against an anchor",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.round > rebalances into calendar units",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Duration.round > a rounded duration still measures what it says",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
           "title": "Duration.toLocaleString > lets an explicit secondsDisplay win",
           "message": "expected '0 sec' to be '' // Object.is equality",
           "category": "missing-capability",
-          "reason": "Localised duration text needs `Intl.DurationFormat` and `Intl.RelativeTimeFormat`. Where either is absent `Duration` falls back to English rather than throwing, so only the wording differs — and `format` is locale-independent and unaffected. A failure here means the runtime has the API but not the locale data behind it.",
-          "requires": "Intl.DurationFormat",
-          "affects": ["Duration"]
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "IterAsync Helpers > New Iter Utilities > fromIterAsync",
-          "message": "expected false to be true // Object.is equality",
-          "category": "runtime-deviation",
-          "reason": "Runtime does not perform `IteratorClose` when a `for await...of` loop exits early, so a `finally` block in an async generator never runs. Required by ECMA-262; the equivalent sync `for...of` path is handled correctly. The fix belongs in the runtime. For `streamToIter` this means a `break` neither cancels the stream nor releases the reader lock, so the stream stays locked — drain it rather than exiting early on this runtime.",
-          "requires": null,
-          "affects": ["fromIterAsync", "streamToIter", "zipIterAsync"]
+          "title": "DateTime.isSame > compares the unit and everything above it",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
-          "title": "Iter > zipIterAsync > closes the sources when the consumer stops early",
-          "message": "expected false to be true // Object.is equality",
+          "title": "DateTime.isSame > takes a week start",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.isSame > uses the time zone of the instance it is called on",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.isSame > tells the two passes of a repeated hour apart",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.isSame > rejects bad arguments",
+          "message": "expected error to be instance of TypeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime ISO strictness > rejects a day its month does not have",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime ISO strictness > accepts 24:00 only as the exact end of a day",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime ISO strictness > a fields object still clamps",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.parse > reads numeric patterns",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.parse > reads a 12-hour clock",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.parse > applies zones and offsets as an ISO string does",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.parse > rejects text that does not match exactly",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.parse > reads back whatever format writes",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > reads the quarter of every month",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > truncates and ends",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > adds and subtracts, clamping the day",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > counts whole quarters in both directions",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > steps through a range",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > formats with Q, and the letter in quotes",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime quarters > Duration still has no quarters",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > steps by day, leaving out the end",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > monthly steps do not drift after a short month",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > takes a Duration, and goes back with a negative step",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > is empty when the end is not ahead",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > keeps local midnight across a DST change",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > is lazy",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.range > rejects a step that cannot move, and bounds that are not dates",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.startOf in a repeated hour > stays in the same pass through the hour (intl)",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.startOf in a repeated hour > still truncates in a zone with a half-hour offset (intl)",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.toRelative > uses the largest unit with a whole step in it",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.toRelative > uses the unit asked for",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.toRelative > measures from now by default",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.toRelative > rejects bad options",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime.toRelative > falls back to English without Intl.RelativeTimeFormat",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime weekStartsOn > defaults to Monday",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime weekStartsOn > starts on the day asked for",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime weekStartsOn > leaves other units alone",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "DateTime weekStartsOn > rejects anything but 1 to 7",
+          "message": "expected error to be instance of RangeError",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Json > isJSONValue > objects",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
+        },
+        {
+          "title": "Json > tryParseJSON > reviver",
+          "message": "expected { a: 1 } to deeply equal { a: 2 }",
           "category": "runtime-deviation",
-          "reason": "Runtime does not perform `IteratorClose` when a `for await...of` loop exits early, so a `finally` block in an async generator never runs. Required by ECMA-262; the equivalent sync `for...of` path is handled correctly. The fix belongs in the runtime. For `streamToIter` this means a `break` neither cancels the stream nor releases the reader lock, so the stream stays locked — drain it rather than exiting early on this runtime.",
+          "reason": "LLRT's JSON implementation does not correctly support revivers, Temporal values and replacer arrays in these cases. The fix belongs in LLRT.",
           "requires": null,
-          "affects": ["fromIterAsync", "streamToIter", "zipIterAsync"]
+          "affects": ["tryParseJSON", "tryStringifyJSON"]
+        },
+        {
+          "title": "Json > tryParseJSON > temporal",
+          "message": "expected '2024-01-01T00:00:00.000Z' to be an instance of S",
+          "category": "runtime-deviation",
+          "reason": "LLRT's JSON implementation does not correctly support revivers, Temporal values and replacer arrays in these cases. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["tryParseJSON", "tryStringifyJSON"]
+        },
+        {
+          "title": "Json > tryStringifyJSON > bigint with replacer array",
+          "message": "expected undefined to be '{\"a\":1,\"b\":\"2\"}' // Object.is equality",
+          "category": "runtime-deviation",
+          "reason": "LLRT's JSON implementation does not correctly support revivers, Temporal values and replacer arrays in these cases. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["tryParseJSON", "tryStringifyJSON"]
+        },
+        {
+          "title": "Json > tryStringifyJSON > temporal",
+          "message": "DateTime needs Intl.DateTimeFormat, which this environment does not support.",
+          "category": "missing-capability",
+          "reason": "Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and `Temporal` optional and leaves them out of its release builds.",
+          "requires": "Intl.DateTimeFormat",
+          "affects": ["DateTime", "Duration.between"]
         },
         {
           "title": "Number > formatCompact",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -318,7 +1085,7 @@
         },
         {
           "title": "Number > formatCurrency",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -326,7 +1093,7 @@
         },
         {
           "title": "Number > formatNumber > groups the thousands",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -334,7 +1101,7 @@
         },
         {
           "title": "Number > formatNumber > follows the locale for the separators",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -342,7 +1109,7 @@
         },
         {
           "title": "Number > formatNumber > turns off grouping",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -350,7 +1117,7 @@
         },
         {
           "title": "Number > formatNumber > applies the fraction bounds",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -358,7 +1125,7 @@
         },
         {
           "title": "Number > formatNumber > formats a ratio as a percentage",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
@@ -366,35 +1133,262 @@
         },
         {
           "title": "Number > formatNumber > handles the awkward numbers",
-          "message": "not a function",
+          "message": "Intl is not defined",
           "category": "missing-capability",
           "reason": "Number formatting needs `Intl.NumberFormat`. Runtimes built without ICU cannot format compact notation, currencies, or a plain number with grouping separators.",
           "requires": "Intl.NumberFormat",
           "affects": ["formatCompact", "formatCurrency", "formatNumber"]
         },
         {
-          "title": "streamToText > splits every byte into its own chunk",
-          "message": "expected '\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\…' to be '🌍🔐é' // Object.is equality",
+          "title": "diffObject > handles inherited names, shared values, cycles and depth",
+          "message": "expected [Function] to throw error including 'nested deeper' but got 'Maximum call stack size exceeded'",
           "category": "runtime-deviation",
-          "reason": "Runtime `TextDecoder` ignores the `stream: true` option, so the trailing bytes of a multi-byte character split across two chunks are decoded as replacement characters instead of being held back for the next call. Required by the Encoding spec; the fix belongs in the runtime. Text arriving in whole characters per chunk is unaffected.",
-          "requires": "TextDecoder stream: true",
-          "affects": ["streamToText", "streamToLines"]
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
         },
         {
-          "title": "streamToIter > cancels the stream when the loop exits early",
+          "title": "Object > the recursion depth cap > clone > walks an ordinary structure without complaint",
+          "message": "Maximum call stack size exceeded",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > clone > refuses a string-keyed chain past the cap",
+          "message": "expected [Function] to throw error including 'clone: input nested deeper than 512 l…' but got 'Maximum call stack size exceeded'",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > clone > counts symbol keys toward the cap, exactly as string keys",
+          "message": "expected [Function] to not throw an error but 'RangeError: Maximum call stack size e…' was thrown",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > clone > counts a chain that alternates string and symbol links",
+          "message": "expected [Function] to not throw an error but 'RangeError: Maximum call stack size e…' was thrown",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > the other deep walkers > isEqual refuses a chain past the cap",
+          "message": "Maximum call stack size exceeded",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > the other deep walkers > deepFreeze refuses a chain past the cap",
+          "message": "expected [Function] to not throw an error but 'RangeError: Maximum call stack size e…' was thrown",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > the other deep walkers > merge refuses a chain past the cap",
+          "message": "expected [Function] to not throw an error but 'RangeError: Maximum call stack size e…' was thrown",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > the other deep walkers > mergeAll refuses a chain past the cap",
+          "message": "expected [Function] to not throw an error but 'RangeError: Maximum call stack size e…' was thrown",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > the recursion depth cap > the other deep walkers > the message always names a function and the limit",
+          "message": "expected [Function] to throw error matching /^\\w+: input nested deeper than 512 le…/ but got 'Maximum call stack size exceeded'",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
+        },
+        {
+          "title": "Object > prototype pollution > own __proto__ keys never become a prototype",
           "message": "expected false to be true // Object.is equality",
           "category": "runtime-deviation",
-          "reason": "Runtime does not perform `IteratorClose` when a `for await...of` loop exits early, so a `finally` block in an async generator never runs. Required by ECMA-262; the equivalent sync `for...of` path is handled correctly. The fix belongs in the runtime. For `streamToIter` this means a `break` neither cancels the stream nor releases the reader lock, so the stream stays locked — drain it rather than exiting early on this runtime.",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
           "requires": null,
-          "affects": ["fromIterAsync", "streamToIter", "zipIterAsync"]
+          "affects": ["flattenObject", "unflattenObject"]
         },
         {
-          "title": "streamToIter > leaves the stream open under preventCancel",
-          "message": "expected true to be false // Object.is equality",
+          "title": "Object > prototype pollution > flattenObject drops unsafe branches at any depth",
+          "message": "expected {} to deeply equal { safe: 1 }",
           "category": "runtime-deviation",
-          "reason": "Runtime does not perform `IteratorClose` when a `for await...of` loop exits early, so a `finally` block in an async generator never runs. Required by ECMA-262; the equivalent sync `for...of` path is handled correctly. The fix belongs in the runtime. For `streamToIter` this means a `break` neither cancels the stream nor releases the reader lock, so the stream stays locked — drain it rather than exiting early on this runtime.",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
           "requires": null,
-          "affects": ["fromIterAsync", "streamToIter", "zipIterAsync"]
+          "affects": ["flattenObject", "unflattenObject"]
+        },
+        {
+          "title": "Object > prototype pollution > a flatten -> unflatten round trip stays clean",
+          "message": "expected {} to deeply equal { safe: 1 }",
+          "category": "runtime-deviation",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["flattenObject", "unflattenObject"]
+        },
+        {
+          "title": "Object > prototype pollution > clone keeps unsafe keys as plain data > own __proto__ key, at any depth",
+          "message": "expected [ 'safe' ] to deeply equal [ 'safe', '__proto__' ]",
+          "category": "runtime-deviation",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["flattenObject", "unflattenObject"]
+        },
+        {
+          "title": "Object > prototype pollution > clone keeps unsafe keys as plain data > a cycle through an own __proto__ key",
+          "message": "cannot set property 'back' of undefined",
+          "category": "runtime-deviation",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["flattenObject", "unflattenObject"]
+        },
+        {
+          "title": "Object > prototype pollution > clone keeps unsafe keys as plain data > toSet, toUnset and omit leave __proto__ alone",
+          "message": "expected undefined to deeply equal { isAdmin: true }",
+          "category": "runtime-deviation",
+          "reason": "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": ["flattenObject", "unflattenObject"]
+        },
+        {
+          "title": "Security > linear time on hostile strings > Decimal",
+          "message": "BigInt is too large to allocate",
+          "category": "runtime-deviation",
+          "reason": "LLRT caps `JSON.parse` at 1,024 nested levels and a `BigInt` at about a million bits, below the sizes these tests use. Ordinary values are unaffected.",
+          "requires": null,
+          "affects": ["Decimal", "isJSONValue"]
+        },
+        {
+          "title": "Security > nesting depth > isJSONValue answers however deep the input is",
+          "message": "not valid JSON at index 1024 ('[')",
+          "category": "runtime-deviation",
+          "reason": "LLRT caps `JSON.parse` at 1,024 nested levels and a `BigInt` at about a million bits, below the sizes these tests use. Ordinary values are unaffected.",
+          "requires": null,
+          "affects": ["Decimal", "isJSONValue"]
+        },
+        {
+          "title": "Security > nesting depth > flattenObject and stringifyQueryString report the limit",
+          "message": "expected [Function] to throw error including 'nested deeper' but got 'Maximum call stack size exceeded'",
+          "category": "runtime-deviation",
+          "reason": "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, so the expected limit boundary cannot be reached. The fix belongs in LLRT.",
+          "requires": null,
+          "affects": [
+            "clone",
+            "isEqual",
+            "deepFreeze",
+            "merge",
+            "mergeAll",
+            "diffObject",
+            "flattenObject",
+            "stringifyQueryString"
+          ]
         },
         {
           "title": "String > formatList > follows the locale",
