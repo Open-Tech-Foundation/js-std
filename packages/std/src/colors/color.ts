@@ -444,7 +444,7 @@ function oklchToRgba(l: number, c: number, h: number, a = 1): RGBA {
 function normalize(input: ColorInput, from?: ColorSourceFormat): RGBA | null {
   if (typeof input === 'string') {
     const s = input.trim().toLowerCase();
-    if (COLOR_NAMES[s]) return hexToRgba(COLOR_NAMES[s]);
+    if (Object.hasOwn(COLOR_NAMES, s)) return hexToRgba(COLOR_NAMES[s]);
     if (s.startsWith('#')) return hexToRgba(s);
 
     // Every number must contain a digit. If one could be empty, the `\s`
@@ -488,7 +488,10 @@ function normalize(input: ColorInput, from?: ColorSourceFormat): RGBA | null {
         Number.parseFloat(oklchMatch[1]),
         Number.parseFloat(oklchMatch[2]),
         Number.parseFloat(oklchMatch[3]),
-        oklchMatch[4] === undefined ? 1 : Number.parseFloat(oklchMatch[4]),
+        clamp(
+          oklchMatch[4] === undefined ? 1 : Number.parseFloat(oklchMatch[4]),
+          { min: 0, max: 1 },
+        ),
       );
     }
   }
@@ -606,7 +609,8 @@ export default function color(request: ColorConvert<ColorFormat>): ColorOutput {
   }
 
   const rgba = normalize(value, from);
-  if (!rgba) {
+  // A channel that is not a number — a missing one, or text — is not a color.
+  if (!rgba || !Object.values(rgba).every(Number.isFinite)) {
     throw new Error('Invalid Color');
   }
 

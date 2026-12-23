@@ -1,3 +1,4 @@
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 import validateFlowNumber from './validateFlowNumber';
 
 export interface BatchRunOptions {
@@ -38,12 +39,12 @@ export default function batchRun<T extends any[], R>(
     resolve: (val: R) => void;
     reject: (err: any) => void;
   }[] = [];
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: LongTimeout | undefined;
 
   async function processQueue() {
     const currentQueue = queue;
     queue = [];
-    clearTimeout(timeoutId);
+    timeoutId?.clear();
     timeoutId = undefined;
 
     try {
@@ -70,7 +71,7 @@ export default function batchRun<T extends any[], R>(
       if (queue.length >= limit) {
         processQueue();
       } else if (timeoutId === undefined) {
-        timeoutId = setTimeout(processQueue, delay);
+        timeoutId = longTimeout(processQueue, delay);
       }
     });
 }

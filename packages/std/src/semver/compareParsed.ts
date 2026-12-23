@@ -1,5 +1,7 @@
 import type { Semver } from './tryParseSemver';
 
+const DIGITS = /^\d+$/;
+
 function compareNumbers(a: number, b: number): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
@@ -33,6 +35,16 @@ function comparePrerelease(
     if (xIsNumber && yIsNumber) return compareNumbers(x, y);
     if (xIsNumber) return -1;
     if (yIsNumber) return 1;
+
+    // A numeric identifier too large for a number is kept as text. It still
+    // ranks as one: below any word, then by length, then digit by digit.
+    const xIsDigits = DIGITS.test(x as string);
+    const yIsDigits = DIGITS.test(y as string);
+
+    if (xIsDigits !== yIsDigits) return xIsDigits ? -1 : 1;
+    if (xIsDigits && (x as string).length !== (y as string).length) {
+      return compareNumbers((x as string).length, (y as string).length);
+    }
 
     return x < y ? -1 : 1;
   }

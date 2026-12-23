@@ -1,5 +1,6 @@
 import remove from '../array/remove';
 import isArray from '../types/isArray';
+import isObject from '../types/isObject';
 import clone from './clone';
 import type { IterableObj } from './merge';
 import toPath, { type PropertyPath } from './toPath';
@@ -15,7 +16,7 @@ function walk(
   for (let i = 0; i < pathArr.length; i++) {
     const prop = pathArr[i] as PropertyKey;
 
-    if (!Object.hasOwn(curObj, prop)) {
+    if (!isObject(curObj) || !Object.hasOwn(curObj, prop)) {
       break;
     }
 

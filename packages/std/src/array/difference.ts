@@ -1,5 +1,5 @@
-import isEqual from '../assert/isEqual';
 import isFunction from '../types/isFunction';
+import createValueCounter from './valueCounter';
 
 /**
  * Creates an array with the values of the first array not included in the other arrays.
@@ -28,15 +28,13 @@ export default function difference(
   const others = collections.slice(1);
   const byFlag = isFunction(by);
 
-  return first.filter((val) => {
-    const v1 = byFlag ? by(val) : val;
+  const excluded = createValueCounter();
 
-    // Check if v1 exists in any of the other collections
-    return !others.some((other) =>
-      other.some((otherVal) => {
-        const v2 = byFlag ? by(otherVal) : otherVal;
-        return isEqual(v1, v2);
-      }),
-    );
-  });
+  for (const other of others) {
+    for (const val of other) {
+      excluded.add(byFlag ? by(val) : val);
+    }
+  }
+
+  return first.filter((val) => !excluded.has(byFlag ? by(val) : val));
 }

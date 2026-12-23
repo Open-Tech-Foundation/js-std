@@ -26,7 +26,8 @@ export default function groupBy<T>(
       return acc;
     }
 
-    if (!acc[k]) {
+    // Own keys only: `toString` would otherwise find the inherited method.
+    if (!Object.hasOwn(acc, k)) {
       acc[k] = [];
     }
     acc[k].push(obj);

@@ -18,53 +18,65 @@ import type { JsonValue } from './JsonValue';
  * isJSONValue({a: undefined}) //=> false
  */
 export default function isJSONValue(val: unknown): val is JsonValue {
-  return isJSONValueInternal(val, new WeakSet());
-}
+  // Walked with an explicit stack, so input nested past the call stack still
+  // gets an answer. `open` holds the containers being walked, which is what a
+  // cycle comes back to; `done` keeps a shared value from being walked again
+  // for every reference to it.
+  const open = new Set<object>();
+  const done = new Set<object>();
+  const stack: { value: unknown; leave: boolean }[] = [
+    { value: val, leave: false },
+  ];
 
-function isJSONValueInternal(
-  val: unknown,
-  seen: WeakSet<object>,
-): val is JsonValue {
-  if (val === null) return true;
+  for (let frame = stack.pop(); frame !== undefined; frame = stack.pop()) {
+    const { value, leave } = frame;
 
-  const t = typeof val;
-
-  if (t === 'string' || t === 'boolean') return true;
-
-  if (t === 'number') return Number.isFinite(val as number);
-
-  if (Array.isArray(val)) {
-    if (seen.has(val as object)) return false;
-    seen.add(val as object);
-    for (const item of val as unknown[]) {
-      if (!isJSONValueInternal(item, seen)) {
-        seen.delete(val as object);
-        return false;
-      }
+    if (leave) {
+      open.delete(value as object);
+      done.add(value as object);
+      continue;
     }
-    seen.delete(val as object);
-    return true;
-  }
 
-  if (t === 'object') {
-    const obj = val as object;
-    if (seen.has(obj)) return false;
+    if (value === null) continue;
 
-    const proto = Object.getPrototypeOf(val);
+    const type = typeof value;
+
+    if (type === 'string' || type === 'boolean') continue;
+
+    if (type === 'number') {
+      if (!Number.isFinite(value as number)) return false;
+      continue;
+    }
+
+    if (type !== 'object') return false;
+
+    const obj = value as object;
+
+    if (open.has(obj)) return false;
+    if (done.has(obj)) continue;
+
+    open.add(obj);
+    stack.push({ value: obj, leave: true });
+
+    if (Array.isArray(obj)) {
+      for (const item of obj) {
+        stack.push({ value: item, leave: false });
+      }
+      continue;
+    }
+
+    const proto = Object.getPrototypeOf(obj);
+
     if (proto !== Object.prototype && proto !== null) return false;
-
     if (Object.getOwnPropertySymbols(obj).length > 0) return false;
 
-    seen.add(obj);
-    for (const key of Object.keys(val as Record<string, unknown>)) {
-      if (!isJSONValueInternal((val as Record<string, unknown>)[key], seen)) {
-        seen.delete(obj);
-        return false;
-      }
+    for (const key of Object.keys(obj)) {
+      stack.push({
+        value: (obj as Record<string, unknown>)[key],
+        leave: false,
+      });
     }
-    seen.delete(obj);
-    return true;
   }
 
-  return false;
+  return true;
 }

@@ -28,6 +28,14 @@ function deepMerge(acc: IterableObj, cur: IterableObj, depth = 0) {
         val as IterableObj,
         depth + 1,
       );
+    } else if (isPlainObject(val)) {
+      // Copied, not shared: a later source merges into this object, and would
+      // otherwise write through to the one the caller passed in.
+      acc[key] = deepMerge(
+        createMergeTarget(val),
+        val as IterableObj,
+        depth + 1,
+      );
     } else {
       acc[key] = val;
     }
@@ -40,6 +48,14 @@ function deepMerge(acc: IterableObj, cur: IterableObj, depth = 0) {
     } else if (isPlainObject(val) && isPlainObject(acc[sym])) {
       acc[sym] = deepMerge(
         acc[sym] as IterableObj,
+        val as IterableObj,
+        depth + 1,
+      );
+    } else if (isPlainObject(val)) {
+      // Copied, not shared: a later source merges into this object, and would
+      // otherwise write through to the one the caller passed in.
+      acc[sym] = deepMerge(
+        createMergeTarget(val),
         val as IterableObj,
         depth + 1,
       );

@@ -30,11 +30,13 @@ export function parsePrerelease(prerelease: string): (string | number)[] {
     return [];
   }
 
-  return prerelease
-    .split('.')
-    .map((part) =>
-      NUMERIC_IDENTIFIER.test(part) ? Number.parseInt(part, 10) : part,
-    );
+  return prerelease.split('.').map((part) =>
+    // One too large for a number stays text; `compareParsed` still orders it
+    // as the number it is.
+    NUMERIC_IDENTIFIER.test(part) && Number.isSafeInteger(Number(part))
+      ? Number(part)
+      : part,
+  );
 }
 
 /**
@@ -55,12 +57,19 @@ export default function tryParseSemver(version: string): Semver | null {
     return null;
   }
 
-  const [, major, minor, patch, prerelease, build] = match;
+  const [, , , , prerelease, build] = match;
+  const [major, minor, patch] = match.slice(1, 4).map(Number);
+
+  // Past this a number no longer holds every digit, so two different versions
+  // would compare as equal.
+  if (![major, minor, patch].every(Number.isSafeInteger)) {
+    return null;
+  }
 
   return {
-    major: Number.parseInt(major, 10),
-    minor: Number.parseInt(minor, 10),
-    patch: Number.parseInt(patch, 10),
+    major,
+    minor,
+    patch,
     prerelease: parsePrerelease(prerelease ?? ''),
     build: build === undefined ? [] : build.split('.'),
   };

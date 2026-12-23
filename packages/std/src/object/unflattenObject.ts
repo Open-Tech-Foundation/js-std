@@ -1,4 +1,5 @@
 import isPlainObject from '../types/isPlainObject';
+import { hasUnsafeKey } from './isUnsafeKey';
 import set, { MAX_ARRAY_INDEX } from './set';
 import toPath from './toPath';
 
@@ -10,6 +11,38 @@ function isIndex(segment: unknown): boolean {
   // The root array is chosen from the keys of untrusted input, so it is bounded
   // for the same reason `set` bounds the branches below it.
   return Number(segment) <= MAX_ARRAY_INDEX;
+}
+
+/**
+ * Turns an array on the way into an object when the next segment is not one of
+ * its elements: a far index would inflate it past the bound `set` puts on the
+ * arrays it creates, and `length` would resize it or throw.
+ */
+function openArrays(
+  root: Record<string, unknown> | unknown[],
+  path: PropertyKey[],
+): void {
+  let holder = root as Record<PropertyKey, unknown>;
+
+  for (let i = 0; i < path.length - 1; i++) {
+    let child = holder[path[i]];
+    const next = path[i + 1];
+
+    if (
+      Array.isArray(child) &&
+      !isIndex(next) &&
+      String(next) !== String(child.length)
+    ) {
+      child = { ...child };
+      holder[path[i]] = child;
+    }
+
+    if (child === null || typeof child !== 'object') {
+      return;
+    }
+
+    holder = child as Record<PropertyKey, unknown>;
+  }
 }
 
 /**
@@ -60,7 +93,9 @@ export default function unflattenObject(
     return {};
   }
 
-  const paths = Object.keys(obj).map((key) => [key, toPath(key)] as const);
+  const paths = Object.keys(obj).map(
+    (key) => [key, toPath(key) as PropertyKey[]] as const,
+  );
   const rootIsArray =
     paths.length > 0 &&
     paths.every(([, path]) => path.length > 0 && isIndex(path[0]));
@@ -68,7 +103,10 @@ export default function unflattenObject(
   const out: Record<string, unknown> | unknown[] = rootIsArray ? [] : {};
 
   for (const [key, path] of paths) {
-    set(out, path, { value: obj[key] });
+    if (!hasUnsafeKey(path)) {
+      openArrays(out, path);
+      set(out, path, { value: obj[key] });
+    }
   }
 
   return out;

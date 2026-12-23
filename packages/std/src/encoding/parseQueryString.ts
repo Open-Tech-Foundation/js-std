@@ -31,7 +31,8 @@ const MAX_QUERY_DEPTH = 5;
  * folds into a literal key, a numeric segment past `MAX_ARRAY_INDEX` becomes
  * a plain object key instead of a hundred-million-long array, and a key
  * touching `__proto__`, `constructor` or `prototype` is dropped whole — the
- * same refusal `set` and `unflattenObject` apply.
+ * same refusal `set` and `unflattenObject` apply. So is a named key aimed at
+ * something already an array, such as `a[0]=x&a[length]=9`.
  *
  * @param {string} query The query string to parse, with or without a leading `?`.
  * @returns {Record<string, unknown>} The parsed pairs, nested by brackets.
@@ -104,6 +105,31 @@ function toIndex(segment: string): number {
   return index <= MAX_ARRAY_INDEX ? index : -1;
 }
 
+/** Reads own keys only, so `toString` never finds the inherited method. */
+function ownValue(
+  holder: Record<string, unknown> | unknown[],
+  segment: string,
+): unknown {
+  return Object.hasOwn(holder, segment)
+    ? (holder as Record<string, unknown>)[segment]
+    : undefined;
+}
+
+/**
+ * Whether the next write into an existing array lands on an element.
+ *
+ * `length` would resize the array or throw, `push` would shadow the method, and
+ * a far index would inflate it. An index just past the end is always allowed.
+ */
+function fitsArray(list: unknown[], rest: string[], depth: number): boolean {
+  // Past the depth limit the rest folds into one literal key, never an index.
+  if (depth >= MAX_QUERY_DEPTH && rest.length > 1) return false;
+  return (
+    toIndex(rest[0]) !== -1 ||
+    (/^[1-9]\d*$/.test(rest[0]) && Number(rest[0]) <= list.length)
+  );
+}
+
 /**
  * Writes one value down a segment path, collecting repeats and appends.
  *
@@ -123,10 +149,7 @@ function assign(
   const [segment, ...rest] = segments;
 
   if (rest.length === 0) {
-    const hasCurrent = Object.prototype.hasOwnProperty.call(holder, segment);
-    const current = hasCurrent
-      ? (holder as Record<string, unknown>)[segment]
-      : undefined;
+    const current = ownValue(holder, segment);
     if (
       current === undefined ||
       (typeof current === 'object' &&
@@ -152,7 +175,7 @@ function assign(
 
   const [next, ...after] = rest;
   if (next === '') {
-    let list = (holder as Record<string, unknown>)[segment];
+    let list = ownValue(holder, segment);
     if (!Array.isArray(list)) {
       list = list === undefined ? [] : [list];
       (holder as Record<string, unknown>)[segment] = list;
@@ -167,10 +190,11 @@ function assign(
     return;
   }
 
-  let child = (holder as Record<string, unknown>)[segment];
+  let child = ownValue(holder, segment);
   if (child === undefined || typeof child !== 'object' || child === null) {
     child = toIndex(next) === -1 ? {} : [];
     (holder as Record<string, unknown>)[segment] = child;
   }
+  if (Array.isArray(child) && !fitsArray(child, rest, depth + 1)) return;
   assign(child as Record<string, unknown>, rest, value, depth + 1);
 }

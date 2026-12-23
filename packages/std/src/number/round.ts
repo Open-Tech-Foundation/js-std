@@ -21,5 +21,14 @@ export default function round(n: number, decimals = 0): number {
   }
 
   const factor = 10 ** decimals;
-  return Math.round(+`${n}e${decimals}`) / factor;
+  // Already whole: scaling could only lose digits.
+  if (decimals >= 0 && Number.isInteger(n)) {
+    return n;
+  }
+
+  // `String(n)` may already carry an exponent, as in `1e-7` or `1e+21`.
+  const [digits, exponent = '0'] = String(n).split('e');
+  return (
+    Math.round(Number(`${digits}e${Number(exponent) + decimals}`)) / factor
+  );
 }

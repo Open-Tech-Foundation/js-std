@@ -1,3 +1,4 @@
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 import validateFlowNumber from './validateFlowNumber';
 
 export interface PaceRunOptions {
@@ -33,7 +34,7 @@ export default function paceRun<T extends (...args: any[]) => any>(
   interval = 0,
   options: PaceRunOptions = {},
 ): PaceRunFn<T> {
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: LongTimeout | undefined;
   let lastArgs: Parameters<T> | undefined;
   let lastInvokeTime = 0;
 
@@ -50,7 +51,7 @@ export default function paceRun<T extends (...args: any[]) => any>(
   }
 
   function startTimer() {
-    timeoutId = setTimeout(() => {
+    timeoutId = longTimeout(() => {
       timeoutId = undefined;
       if (trailing && lastArgs) {
         invoke(Date.now());
@@ -70,7 +71,7 @@ export default function paceRun<T extends (...args: any[]) => any>(
 
     if (remaining <= 0 || remaining > interval) {
       if (timeoutId) {
-        clearTimeout(timeoutId);
+        timeoutId?.clear();
         timeoutId = undefined;
       }
       invoke(time);
@@ -80,7 +81,7 @@ export default function paceRun<T extends (...args: any[]) => any>(
   }
 
   throttled.cancel = () => {
-    clearTimeout(timeoutId);
+    timeoutId?.clear();
     lastInvokeTime = 0;
     timeoutId = lastArgs = undefined;
   };

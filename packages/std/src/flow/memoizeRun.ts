@@ -197,7 +197,7 @@ export interface MemoizeRunOptions<Args extends any[]> {
   /** How long a cached result stays usable, in milliseconds. Unlimited by default. */
   maxAge?: number;
   /**
-   * The number of distinct keys to hold. Defaults to `DEFAULT_MAX_SIZE`
+   * The number of results to hold, across all keys. Defaults to `DEFAULT_MAX_SIZE`
    * (1000); pass `Infinity` for the unbounded cache.
    */
   maxSize?: number;
@@ -245,15 +245,31 @@ export default function memoizeRun<T, Args extends any[]>(
 
   const cache = new Map<string, CacheEntry<T, Args>[]>();
 
-  /** Drops the oldest keys until the cache is within `maxSize`. */
+  // Results held across every key. A custom `key` can give one key to many
+  // different argument lists, so counting keys alone would not bound this.
+  let held = 0;
+
+  /** Replaces the entries under a key, leaving its position alone. */
+  const store = (key: string, entries: CacheEntry<T, Args>[]): void => {
+    held += entries.length - (cache.get(key)?.length ?? 0);
+
+    if (entries.length > 0) {
+      cache.set(key, entries);
+    } else {
+      cache.delete(key);
+    }
+  };
+
+  /** Drops the oldest results until the cache is within `maxSize`. */
   const evict = (): void => {
-    while (cache.size > maxSize) {
-      const oldest = cache.keys().next();
+    while (held > maxSize) {
+      const oldest = cache.entries().next();
       if (oldest.done) {
         break;
       }
 
-      cache.delete(oldest.value);
+      const [key, entries] = oldest.value;
+      store(key, entries.slice(1));
     }
   };
 
@@ -272,8 +288,8 @@ export default function memoizeRun<T, Args extends any[]>(
       if (activeEntries.length > 0) {
         // Re-inserting moves the key to the end, making it the most recently
         // used; `set` on a key already present leaves the order alone.
-        cache.delete(key);
-        cache.set(key, activeEntries);
+        store(key, []);
+        store(key, activeEntries);
 
         for (const entry of activeEntries) {
           if (isEqual(entry.args, args)) {
@@ -281,7 +297,7 @@ export default function memoizeRun<T, Args extends any[]>(
           }
         }
       } else {
-        cache.delete(key);
+        store(key, []);
       }
     }
 
@@ -291,25 +307,18 @@ export default function memoizeRun<T, Args extends any[]>(
       result: promise,
       timestamp: now,
     };
-    const entries = cache.get(key);
-    if (entries) {
-      entries.push(entry);
-    } else {
-      cache.set(key, [entry]);
-      evict();
-    }
+    store(key, [...(cache.get(key) ?? []), entry]);
+    evict();
 
     try {
       return await promise;
     } catch (error) {
       const current = cache.get(key);
       if (current) {
-        const next = current.filter((item) => item !== entry);
-        if (next.length > 0) {
-          cache.set(key, next);
-        } else {
-          cache.delete(key);
-        }
+        store(
+          key,
+          current.filter((item) => item !== entry),
+        );
       }
       throw error;
     }
@@ -317,6 +326,7 @@ export default function memoizeRun<T, Args extends any[]>(
 
   memoized.clear = () => {
     cache.clear();
+    held = 0;
   };
 
   return memoized;

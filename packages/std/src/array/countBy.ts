@@ -27,7 +27,8 @@ export default function countBy<T>(
       return acc;
     }
 
-    acc[k] = (acc[k] ?? 0) + 1;
+    // Own keys only: `toString` would otherwise count from the inherited method.
+    acc[k] = (Object.hasOwn(acc, k) ? acc[k] : 0) + 1;
     return acc;
   }, {});
 }

@@ -1,3 +1,4 @@
+import LruCache from '../cache/LruCache';
 import type { DateTimeUnit, DurationLike } from './types';
 import { PLURAL, UNITS } from './units';
 
@@ -35,8 +36,8 @@ function intl(): IntlWithDuration {
   return (globalThis.Intl ?? {}) as IntlWithDuration;
 }
 
-const DURATION_CACHE = new Map<string, DurationFormatter>();
-const RELATIVE_CACHE = new Map<string, RelativeFormatter>();
+const DURATION_CACHE = new LruCache<string, DurationFormatter>(100);
+const RELATIVE_CACHE = new LruCache<string, RelativeFormatter>(100);
 
 function key(locale: string | undefined, options: unknown): string {
   return `${locale ?? ''}|${JSON.stringify(options ?? {})}`;

@@ -25,7 +25,16 @@ const VALID_REMAINDERS = new Set([0, 2, 4, 5, 7]);
  * bytesToString(decodeBase32('jbsw y3dp')) //=> 'Hello'
  */
 export default function decodeBase32(str: string): Uint8Array {
-  const input = str.replace(/\s/g, '').replace(/=+$/, '').toUpperCase();
+  const compact = str.replace(/\s/g, '');
+  let end = compact.length;
+
+  // Not `/=+$/`, which backtracks quadratically on a long run of `=` that is
+  // not at the end.
+  while (end > 0 && compact[end - 1] === '=') {
+    end--;
+  }
+
+  const input = compact.slice(0, end).toUpperCase();
 
   if (input.includes('=')) {
     throw new Error('Invalid Base32 padding.');

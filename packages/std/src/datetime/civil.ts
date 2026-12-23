@@ -1,3 +1,4 @@
+import LruCache from '../cache/LruCache';
 import { getTemporal, hasTemporal } from './hasTemporal';
 import type { CivilFields, DateTimeFields, Disambiguation } from './types';
 
@@ -108,7 +109,7 @@ export function isoWeek(
   };
 }
 
-const FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+const FORMATTERS = new LruCache<string, Intl.DateTimeFormat>(100);
 
 function formatterFor(timeZone: string): Intl.DateTimeFormat {
   let formatter = FORMATTERS.get(timeZone);

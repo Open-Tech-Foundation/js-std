@@ -1,5 +1,5 @@
+import createValueCounter from '../array/valueCounter';
 import size from '../object/size';
-import isEqual from './isEqual';
 
 /**
  * Checks deeply if the given two arrays with different orders are equivalent.
@@ -16,34 +16,24 @@ export default function isUnorderedEqual(
   arr1: unknown[],
   arr2: unknown[],
 ): boolean {
-  const a1 = arr1;
-  const a2 = arr2.slice();
-
-  if (a1.length !== a2.length) {
+  if (arr1.length !== arr2.length) {
     return false;
   }
 
   // Handle sparse arrays: check if they have the same number of keys (non-holes)
-  if (Object.keys(a1).length !== Object.keys(a2).length) {
+  if (Object.keys(arr1).length !== Object.keys(arr2).length) {
     return false;
   }
 
-  for (const i in a1) {
-    const val = a1[i];
-    const index = a2.findIndex((item, idx) => {
-      // Ensure we only match at the same index if it's a hole vs value
-      if (Object.hasOwn(a2, idx) && isEqual(val, item)) {
-        return true;
-      }
-      return false;
-    });
+  // Equal arrays use up each other's values exactly. Holes are left out: they
+  // were matched by count above, and a hole is not equal to `undefined`.
+  const remaining = createValueCounter();
 
-    if (index < 0) {
-      return false;
-    }
-
-    delete a2[index];
+  for (const key of Object.keys(arr2)) {
+    remaining.add(arr2[key as unknown as number]);
   }
 
-  return true;
+  return Object.keys(arr1).every((key) =>
+    remaining.take(arr1[key as unknown as number]),
+  );
 }

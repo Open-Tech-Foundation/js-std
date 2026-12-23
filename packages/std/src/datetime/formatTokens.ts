@@ -1,3 +1,4 @@
+import LruCache from '../cache/LruCache';
 import { dayOfYear, isoWeek, utcFromParts } from './civil';
 import type { CivilFields } from './types';
 
@@ -15,7 +16,7 @@ import type { CivilFields } from './types';
 const TOKENS =
   /'([^']*)'|yyyy|yy|MMMM|MMM|MM|M|dd|d|EEEE|EEE|DDD|ww|HH|H|hh|h|mm|m|ss|s|SSS|a|ZZ|Z|zzz/g;
 
-const NAME_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+const NAME_FORMATTERS = new LruCache<string, Intl.DateTimeFormat>(100);
 
 function nameFormatter(
   locale: string | undefined,

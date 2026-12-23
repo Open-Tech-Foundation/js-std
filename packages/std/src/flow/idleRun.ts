@@ -1,3 +1,4 @@
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 import validateFlowNumber from './validateFlowNumber';
 
 export interface IdleRunOptions {
@@ -35,11 +36,11 @@ export default function idleRun<T extends (...args: any[]) => any>(
   delay = 0,
   options: IdleRunOptions = {},
 ): IdleRunFn<T> {
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: LongTimeout | undefined;
   let lastArgs: Parameters<T> | undefined;
   let lastCallTime: number | undefined;
   let lastInvokeTime = 0;
-  let maxWaitId: ReturnType<typeof setTimeout> | undefined;
+  let maxWaitId: LongTimeout | undefined;
 
   const leading = options.leading ?? false;
   const trailing = options.trailing ?? true;
@@ -58,7 +59,7 @@ export default function idleRun<T extends (...args: any[]) => any>(
   }
 
   function startTimer(time: number) {
-    timeoutId = setTimeout(() => {
+    timeoutId = longTimeout(() => {
       if (trailing && lastArgs) {
         invoke(Date.now());
       }
@@ -79,12 +80,12 @@ export default function idleRun<T extends (...args: any[]) => any>(
       }
       startTimer(time);
     } else {
-      clearTimeout(timeoutId);
+      timeoutId?.clear();
       startTimer(time);
     }
 
     if (maxWait !== undefined && maxWaitId === undefined) {
-      maxWaitId = setTimeout(() => {
+      maxWaitId = longTimeout(() => {
         if (lastArgs) {
           invoke(Date.now());
         }
@@ -94,8 +95,8 @@ export default function idleRun<T extends (...args: any[]) => any>(
   }
 
   debounced.cancel = () => {
-    clearTimeout(timeoutId);
-    clearTimeout(maxWaitId);
+    timeoutId?.clear();
+    maxWaitId?.clear();
     timeoutId = maxWaitId = lastArgs = lastCallTime = undefined;
   };
 

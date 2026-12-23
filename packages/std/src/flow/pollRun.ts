@@ -1,3 +1,4 @@
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 import sleep from '../timing/sleep';
 import validateFlowNumber from './validateFlowNumber';
 
@@ -126,13 +127,13 @@ export default function pollRun<T>(
   }
 
   const races: Promise<never>[] = [];
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timer: LongTimeout | undefined;
   let onAbort: (() => void) | undefined;
 
   if (timeout !== Number.POSITIVE_INFINITY) {
     races.push(
       new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => {
+        timer = longTimeout(() => {
           reject(
             new Error(
               `pollRun: the condition was not met within ${timeout}ms.`,
@@ -159,7 +160,7 @@ export default function pollRun<T>(
   polling.catch(() => {});
 
   return Promise.race([polling, ...races]).finally(() => {
-    clearTimeout(timer);
+    timer?.clear();
     stopWaiting.abort();
 
     // A caller may hold one signal across many polls; leaving a listener on it

@@ -17,7 +17,26 @@
 export default function mergeStreams<T>(
   ...streams: ReadableStream<T>[]
 ): ReadableStream<T> {
-  const readers: ReadableStreamDefaultReader<T>[] = [];
+  const readers = new Set<ReadableStreamDefaultReader<T>>();
+  let waiting: (() => void)[] = [];
+  let finished = false;
+
+  const wake = (): void => {
+    const resume = waiting;
+    waiting = [];
+    for (const resolve of resume) {
+      resolve();
+    }
+  };
+
+  /** Ends every source still being read, letting paused pumps run out. */
+  const stop = async (reason: unknown): Promise<void> => {
+    finished = true;
+    wake();
+    // The pumps hold the locks, so the sources have to be cancelled through
+    // their readers rather than directly.
+    await Promise.all([...readers].map((reader) => reader.cancel(reason)));
+  };
 
   return new ReadableStream<T>({
     start(controller) {
@@ -28,35 +47,50 @@ export default function mergeStreams<T>(
 
       const pump = async (stream: ReadableStream<T>) => {
         const reader = stream.getReader();
-        readers.push(reader);
+        readers.add(reader);
 
         try {
-          while (true) {
+          while (!finished) {
             const { done, value } = await reader.read();
 
-            if (done) {
+            if (done || finished) {
               return;
             }
 
             controller.enqueue(value);
+
+            // Hold off until the consumer catches up. Without this a fast
+            // source would be drained into memory whole.
+            while (!finished && (controller.desiredSize ?? 0) <= 0) {
+              await new Promise<void>((resolve) => waiting.push(resolve));
+            }
           }
         } finally {
+          readers.delete(reader);
           reader.releaseLock();
         }
       };
 
-      // Not awaited: the sources are drained in the background so a slow one
+      // Not awaited: the sources are read in the background so a slow one
       // never holds up the others.
       Promise.all(streams.map(pump)).then(
-        () => controller.close(),
-        (error) => controller.error(error),
+        () => {
+          if (!finished) {
+            controller.close();
+          }
+        },
+        (error) => {
+          if (!finished) {
+            controller.error(error);
+            // The merged stream has failed, so nothing will read the rest.
+            stop(error).catch(() => {});
+          }
+        },
       );
     },
 
-    async cancel(reason) {
-      // The pumps hold the locks, so the sources have to be cancelled through
-      // their readers rather than directly.
-      await Promise.all(readers.map((reader) => reader.cancel(reason)));
-    },
+    pull: wake,
+
+    cancel: stop,
   });
 }

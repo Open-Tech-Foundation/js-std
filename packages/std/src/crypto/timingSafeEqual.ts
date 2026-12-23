@@ -20,6 +20,16 @@ function toBytes(value: Bytes): Uint8Array {
   );
 }
 
+function toCodeUnits(value: string): Uint16Array {
+  const units = new Uint16Array(value.length);
+
+  for (let i = 0; i < value.length; i++) {
+    units[i] = value.charCodeAt(i);
+  }
+
+  return units;
+}
+
 /**
  * Compares two values in constant time, so the comparison leaks no information
  * about *where* they differ.
@@ -29,7 +39,8 @@ function toBytes(value: Bytes): Uint8Array {
  * hits the first differing byte, and that timing difference lets an attacker
  * recover the expected value one byte at a time.
  *
- * Strings are compared by their UTF-8 bytes. The comparison always scans the
+ * Two strings are compared by their code units; a string and a buffer by the
+ * string's UTF-8 bytes. The comparison always scans the
  * longer of the two inputs, so the running time reveals nothing beyond the
  * input lengths, which are not secret for digests of a fixed size.
  *
@@ -42,8 +53,11 @@ function toBytes(value: Bytes): Uint8Array {
  * timingSafeEqual(expected, receivedSignature) //=> true
  */
 export default function timingSafeEqual(a: Bytes, b: Bytes): boolean {
-  const x = toBytes(a);
-  const y = toBytes(b);
+  // Two strings are compared as they are. Encoding them first would turn every
+  // lone surrogate into the same U+FFFD, making different strings equal.
+  const areStrings = typeof a === 'string' && typeof b === 'string';
+  const x = areStrings ? toCodeUnits(a) : toBytes(a);
+  const y = areStrings ? toCodeUnits(b) : toBytes(b);
 
   const length = Math.max(x.length, y.length);
 

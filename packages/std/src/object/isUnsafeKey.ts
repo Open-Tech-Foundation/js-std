@@ -12,10 +12,18 @@
  * that a new function is a single missing import rather than a silently
  * forgotten condition.
  *
- * Symbols are always safe: they cannot name any of these.
+ * Symbols are always safe: they cannot name any of these. Anything else is
+ * compared as the string a property access would turn it into, because
+ * `obj[['__proto__']]` reaches the prototype just as `obj.__proto__` does.
  */
 export default function isUnsafeKey(key: unknown): boolean {
-  return key === '__proto__' || key === 'constructor' || key === 'prototype';
+  if (typeof key === 'symbol') {
+    return false;
+  }
+
+  const name = typeof key === 'string' ? key : String(key);
+
+  return name === '__proto__' || name === 'constructor' || name === 'prototype';
 }
 
 /**

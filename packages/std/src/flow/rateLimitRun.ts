@@ -1,4 +1,5 @@
 import withResolvers from '../concurrency/withResolvers';
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 
 export interface RateLimitRunOptions {
   /** The rolling time window in milliseconds. */
@@ -36,7 +37,7 @@ export default function rateLimitRun<T extends (...args: any[]) => any>(
     resolve: (val: any) => void;
     reject: (err: any) => void;
   }[] = [];
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: LongTimeout | undefined;
 
   /** Drops start times that have aged out of the rolling window. */
   function cleanup(now: number) {
@@ -72,7 +73,7 @@ export default function rateLimitRun<T extends (...args: any[]) => any>(
     if (queue.length > 0 && timeoutId === undefined) {
       // The oldest start time is the first slot to free up.
       const delay = Math.max(0, timestamps[0] + period - Date.now());
-      timeoutId = setTimeout(() => {
+      timeoutId = longTimeout(() => {
         timeoutId = undefined;
         processQueue();
       }, delay);

@@ -77,14 +77,21 @@ function segment(word: string): string[] {
   ANSI_REGEX.lastIndex = 0;
 
   for (const match of word.matchAll(ANSI_REGEX)) {
-    pieces.push(...graphemes(word.slice(index, match.index)));
+    addGraphemes(pieces, word.slice(index, match.index));
     pieces.push(match[0]);
     index = match.index + match[0].length;
   }
 
-  pieces.push(...graphemes(word.slice(index)));
+  addGraphemes(pieces, word.slice(index));
 
-  return pieces.filter((piece) => piece !== '');
+  return pieces;
+}
+
+/** Appends one at a time: spreading a very long word overflows the stack. */
+function addGraphemes(pieces: string[], str: string): void {
+  for (const grapheme of graphemes(str)) {
+    pieces.push(grapheme);
+  }
 }
 
 function graphemes(str: string): string[] {
@@ -167,11 +174,21 @@ function wrapLine(
       pendingWidth = 0;
     }
 
-    if (hard) {
+    if (hard && lineWidth + wordWidth > width) {
+      // Segmented and measured once: doing it again for what is left after
+      // each line would be quadratic in the length of the word.
+      const pieces = segment(word).map((text) => ({
+        text,
+        width: stringWidth(text),
+      }));
+      let index = 0;
+      wordWidth = pieces.reduce((sum, piece) => sum + piece.width, 0);
+
       while (lineWidth + wordWidth > width) {
         const room = width - lineWidth;
-        const [head, tail, headWidth] = splitToWidth(
-          word,
+        const [head, next, headWidth] = takeToWidth(
+          pieces,
+          index,
           room,
           lineWidth === 0,
         );
@@ -186,17 +203,22 @@ function wrapLine(
         parts.push(head);
         lineWidth += headWidth;
 
-        word = tail;
-        wordWidth = stringWidth(word);
+        index = next;
+        wordWidth -= headWidth;
 
         // The whole word landed on this line, so it stays open for whatever
         // follows. Breaking here would end it and leave an empty remainder.
-        if (word === '') {
+        if (index === pieces.length) {
           break;
         }
 
         flush();
       }
+
+      word = pieces
+        .slice(index)
+        .map((piece) => piece.text)
+        .join('');
     }
 
     parts.push(word);
@@ -207,35 +229,36 @@ function wrapLine(
 }
 
 /**
- * Takes as much of `word` as fits in `room` columns.
+ * Takes as many pieces, from `index` on, as fit in `room` columns.
  *
  * `force` makes it take at least one piece even when that overruns, which is
  * what stops a double-width character from stalling a one-column line forever.
  *
- * @returns The head, the remainder, and the width of the head.
+ * @returns The text taken, the index of the next piece, and the width taken.
  */
-function splitToWidth(
-  word: string,
+function takeToWidth(
+  pieces: { text: string; width: number }[],
+  index: number,
   room: number,
   force: boolean,
-): [string, string, number] {
-  const pieces = segment(word);
+): [string, number, number] {
   let head = '';
   let headWidth = 0;
+  let next = index;
 
-  for (const piece of pieces) {
-    const pieceWidth = stringWidth(piece);
+  for (; next < pieces.length; next++) {
+    const piece = pieces[next];
 
     // Forcing applies only while nothing visible has been taken, so exactly one
     // character can overrun — enough to make progress, never more. Zero-width
     // pieces (escape sequences) never overrun and so are always taken.
-    if (headWidth + pieceWidth > room && !(force && headWidth === 0)) {
+    if (headWidth + piece.width > room && !(force && headWidth === 0)) {
       break;
     }
 
-    head += piece;
-    headWidth += pieceWidth;
+    head += piece.text;
+    headWidth += piece.width;
   }
 
-  return [head, word.slice(head.length), headWidth];
+  return [head, next, headWidth];
 }

@@ -1,6 +1,6 @@
-import isEqual from '../assert/isEqual';
 import isFunction from '../types/isFunction';
 import unique from './unique';
+import createValueCounter from './valueCounter';
 
 /**
  * Returns a new array containing elements which are in either this or other, but not in both.
@@ -29,22 +29,19 @@ export default function symDiff(
   const byFlag = isFunction(by);
 
   const out = collections.reduce((acc, cur) => {
-    const result = [...acc, ...cur];
+    const inAcc = createValueCounter();
+    const inCur = createValueCounter();
 
-    return result.filter((val) => {
-      const v1 = byFlag ? by(val) : val;
+    for (const val of acc) {
+      inAcc.add(byFlag ? by(val) : val);
+    }
+    for (const val of cur) {
+      inCur.add(byFlag ? by(val) : val);
+    }
 
-      const inAcc = acc.some((a) => {
-        const v2 = byFlag ? by(a) : a;
-        return isEqual(v1, v2);
-      });
-
-      const inCur = cur.some((c) => {
-        const v2 = byFlag ? by(c) : c;
-        return isEqual(v1, v2);
-      });
-
-      return !(inAcc && inCur);
+    return [...acc, ...cur].filter((val) => {
+      const key = byFlag ? by(val) : val;
+      return !(inAcc.has(key) && inCur.has(key));
     });
   });
 

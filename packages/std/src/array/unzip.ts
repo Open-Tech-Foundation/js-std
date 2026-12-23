@@ -15,7 +15,7 @@ export default function unzip<T>(
     return [];
   }
 
-  const maxLen = Math.max(...zipped.map((a) => a.length));
+  const maxLen = zipped.reduce((len, a) => Math.max(len, a.length), 0);
   const result: (T | undefined)[][] = [];
 
   for (let i = 0; i < maxLen; i++) {

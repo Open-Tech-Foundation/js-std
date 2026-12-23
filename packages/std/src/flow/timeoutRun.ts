@@ -1,3 +1,4 @@
+import longTimeout, { type LongTimeout } from '../timing/longTimeout';
 import validateFlowNumber from './validateFlowNumber';
 
 export interface TimeoutRunOptions<T> {
@@ -25,10 +26,10 @@ export default async function timeoutRun<T>(
 ): Promise<T> {
   validateFlowNumber(ms, 'Timeout', { min: 0 });
 
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  let timeoutId: LongTimeout | undefined;
 
   const timeoutPromise = new Promise<T>((resolve, reject) => {
-    timeoutId = setTimeout(() => {
+    timeoutId = longTimeout(() => {
       if (options.fallback !== undefined) {
         resolve(options.fallback);
       } else {
@@ -43,7 +44,7 @@ export default async function timeoutRun<T>(
     return await Promise.race([func(), timeoutPromise]);
   } finally {
     if (timeoutId) {
-      clearTimeout(timeoutId);
+      timeoutId?.clear();
     }
   }
 }

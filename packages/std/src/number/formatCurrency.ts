@@ -36,7 +36,7 @@ const DISPLAY_MAP: Record<string, string> = {
 };
 
 function validateDisplay(display: string): void {
-  if (!(display in DISPLAY_MAP)) {
+  if (!Object.hasOwn(DISPLAY_MAP, display)) {
     throw new RangeError(
       "The display option must be one of 'symbol', 'code', or 'name'.",
     );

@@ -13,6 +13,11 @@
 - Added a `SECURITY.md` with the private reporting address, linked from `CONTRIBUTING.md`, and replaced the security page's outdated `0.18.x` supported-versions table with one that follows the latest minor release.
 - `clone` now keeps own `__proto__`, `constructor` and `prototype` keys as ordinary properties, as `structuredClone` does, instead of silently dropping them; `toSet`, `toUnset` and `omit` no longer lose those keys either. The clone's prototype is still never affected, but code that relied on `clone` to strip these keys from untrusted input must now do so itself. The path mutators and the merges refuse them as before.
 - `color()` and the helpers built on it now throw `Invalid Color` for strings with a missing number, such as `oklch(  )` or `rgb(1, 2, 3, )`. These previously parsed, producing `NaN` channels or alpha.
+- `memoizeRun`'s `maxSize` now counts results rather than keys, so results that share a custom `key` count towards it. `mergeStreams` now reads only as fast as its consumer, and cancels the other sources when one fails.
+- SemVer versions and ranges with a major, minor or patch above `Number.MAX_SAFE_INTEGER` are now invalid, as in `node-semver`.
+- `parseQueryString` drops a named key aimed at an existing array (`a[0]=x&a[name]=y`), and `unflattenObject` returns an object with every value kept in the same case. Both used to hide the value as a property of the array.
+- `trim` treats every character in `chars` literally, so `-` no longer makes a range. `stripANSI` removes any escape introducer left over. `Decimal`'s `toFixed` and `round` accept at most `Decimal.MAX_DECIMAL_PLACES` places. `flattenObject` and `stringifyQueryString` throw a `RangeError` past 512 levels.
+- `color()` throws `Invalid Color` for a missing or non-numeric channel, and clamps the alpha of `oklch()` strings to 0–1.
 - Added an "Out of Scope" section to the website homepage stating what `@opentf/std` deliberately does not provide: functional programming abstractions, validation utilities, and runtime-specific helpers.
 - Migrated the website from the retired `@opentf/web*` (`otfw`) toolchain to AFW: `@opentf/afw` / `@opentf/afw-docs` built through `esdev` with `@opentf/esdev-plugin-afw` and `@opentf/afw-cli` (prerender + static search index into `dist/_search/`, replacing pagefind). `website/` is now its own pnpm project (own lockfile, excluded from the root workspace) so esdev loads its plugins from the project root, and `scripts/build-site.sh` builds it for Cloudflare Workers Builds (`bash ../scripts/build-site.sh` + `npx wrangler deploy`).
 - Restyled the website footer to match ES-Runtime: org link and MIT badge on the left, a centered "Organization policies" link, the AFW badge on the right, and a "No trackers, no analytics." bottom line on the theme's `afwd-footer` shell. An unlayered `.afwd-footer` rule keeps the shell dark — the theme lives in `@layer afw-docs`, which outranks Tailwind utilities, so `bg-zinc-950` alone loses to `background: var(--afw-bg-surface)`.
@@ -32,7 +37,23 @@
 
 - Fixed a regular-expression denial of service (CWE-1333) in `color()` and the helpers that call it: a short `oklch(` string padded with white space could block for seconds (about 1 s at 207 characters, growing with the fourth power of the length). The `rgb()`/`hsl()` patterns had a milder, quadratic form of the same problem. Reported by F1Security Team HLML (@HLMLSAMDO).
 - Fixed `clone` replacing the prototype of a cloned `Error` that had an own enumerable `__proto__` key, and throwing on one with an own `constructor` key.
+- Fixed a prototype-pollution bypass in `set`, `toSet`, `unset` and `toUnset`: a path given as an array could hold a nested array, such as `[['__proto__'], 'isAdmin']` from parsed JSON, which passed the unsafe-key check but still reached `Object.prototype`. `pick` and `mapKeys` could have the prototype of their result replaced the same way.
+- Fixed `mergeAll` writing a later source's values into a nested object belonging to an earlier source.
+- Fixed `parseQueryString` throwing on queries such as `a[0]=x&a[length]=5` and `a[0]=x&a[push]=1&a[]=y`, and both it and `unflattenObject` building arrays far past the index limit once the array existed.
+- Fixed names inherited from `Object.prototype`, such as `toString`, breaking `groupBy`, `countBy`, `parseQueryString`, `color` and `formatCurrency`.
+- Fixed quadratic time on hostile input in `camelCase`, `pascalCase`, `toPath` (and every function taking a path), `trim` with characters, `stripANSI`, `decodeBase32`, `Decimal`, `wordWrap` with `hard`, and `streamToLines`; and on ordinary large arrays of objects in `unique`, `difference`, `intersection`, `symDiff` and `isUnorderedEqual`.
+- Fixed `isJSONValue` overflowing the stack on deep input and taking exponential time on shared references, and `zip`, `unzip` and `wordWrap` overflowing it on very large input.
+- Fixed `stripANSI` leaving a working escape sequence behind when the input nested one inside another, and missing several CSI, DCS and APC sequences.
+- Fixed waits longer than 2^31 - 1 ms (about 24.8 days) ending at once in `sleep`, `retryRun`, `pollRun`, `rateLimitRun`, `idleRun`, `paceRun`, `batchRun` and `timeoutRun`. A server sending a huge `Retry-After` could make `retryRun` retry without any delay.
+- Fixed unbounded memory growth in `TtlCache` when it is only written to, in `memoizeRun` when results share a custom `key`, in `mergeStreams` with a slow consumer, and in the `Intl` formatter caches behind the date functions.
+- Fixed `timingSafeEqual` treating two different strings as equal when they differed only in unpaired surrogates, and `isEqual` treating two errors as equal when they had different keys holding `undefined`.
 - Fixed quadratic backtracking when parsing SemVer ranges containing very long runs of white space.
+
+### Fixed
+
+- Fixed `Decimal`'s `floor` and `ceil` moving a whole number written with trailing zeros (`floor('-1.0')` gave `-2`), and `modulo` being inexact for large values.
+- Fixed `round` returning `NaN` for numbers JavaScript prints with an exponent, such as `1e-7` and `1e21`.
+- Fixed `omit` throwing when a path runs through `null` or `undefined`.
 
 ## [0.20.0] - 2026-09-30
 

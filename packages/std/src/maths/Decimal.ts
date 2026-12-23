@@ -81,16 +81,20 @@ export default class Decimal {
   private static normalize(s: string): string {
     const dot = s.indexOf('.');
     if (dot === -1) return s;
-    let r = s.replace(/0+$/, '');
-    if (r.endsWith('.')) r = r.slice(0, -1);
-    return r;
+    // Not `/0+$/`, which backtracks quadratically on a long inner run of zeros.
+    let end = s.length;
+    while (s[end - 1] === '0') end--;
+    if (end - 1 === dot) end = dot;
+    return s.slice(0, end);
   }
 
   private static fromInt(value: bigint, decimals: number): string {
     if (decimals === 0) return Decimal.normalize(value.toString());
     const sign = value < 0n ? '-' : '';
-    let s = value.toString().replace('-', '');
-    while (s.length <= decimals) s = `0${s}`;
+    const s = value
+      .toString()
+      .replace('-', '')
+      .padStart(decimals + 1, '0');
     const dotPos = s.length - decimals;
     const intPart = s.slice(0, dotPos);
     const fracPart = s.slice(dotPos);
@@ -129,6 +133,11 @@ export default class Decimal {
 
   toFixed(dp: number): string {
     if (dp < 0) throw new Error('Decimal places must be non-negative');
+    if (!Number.isInteger(dp) || dp > Decimal.MAX_DECIMAL_PLACES) {
+      throw new RangeError(
+        `Decimal places must be an integer up to ${Decimal.MAX_DECIMAL_PLACES}.`,
+      );
+    }
     const dec = Decimal.precision(this.value);
     if (dec === dp) return this.value;
     if (dec < dp) {
@@ -224,8 +233,9 @@ export default class Decimal {
   modulo(other: Decimal | number | string): Decimal {
     const rhs = new Decimal(other);
     if (rhs.isZero()) throw new Error('Division by zero');
-    const quotient = this.divide(rhs).truncate();
-    return this.subtract(rhs.multiply(quotient));
+    // Exact, where going through `divide` could round the quotient up.
+    const { intA, intB, decimals } = Decimal.align(this.value, rhs.value);
+    return new Decimal(Decimal.fromInt(intA % intB, decimals));
   }
 
   negate(): Decimal {
@@ -281,7 +291,7 @@ export default class Decimal {
 
   floor(): Decimal {
     const dot = this.value.indexOf('.');
-    if (dot === -1) return new Decimal(this.value);
+    if (this.isInteger()) return this.truncate();
     if (this.value.startsWith('-')) {
       const intPart = this.value.slice(0, dot);
       return new Decimal(String(BigInt(intPart) - 1n));
@@ -291,7 +301,7 @@ export default class Decimal {
 
   ceil(): Decimal {
     const dot = this.value.indexOf('.');
-    if (dot === -1) return new Decimal(this.value);
+    if (this.isInteger()) return this.truncate();
     if (this.value.startsWith('-')) {
       const intPart = this.value.slice(0, dot);
       if (BigInt(intPart) === 0n) return new Decimal('0');

@@ -11,7 +11,7 @@ import capitalize from './capitalize';
  */
 function camelCase(str: string): string {
   const res = str
-    .replace(/([a-z])([A-Z])|([A-Z]+)([A-Z][a-z])/g, '$1$3 $2$4')
+    .replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, '$1$3 $2$4')
     .match(/[a-z0-9]+/gi);
 
   if (!res) {

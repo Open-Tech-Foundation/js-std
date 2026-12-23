@@ -62,14 +62,17 @@ function isEqualVal(
     return true;
   }
 
+  // Anything that is not an object is equal only when identical, which has just
+  // been ruled out. The guards below probe internal slots by catching a throw,
+  // which is far too slow to spend on every primitive.
+  if (!isObjectLike(val1) || !isObjectLike(val2)) {
+    return false;
+  }
+
   // For circular refs. Reaching a pair that is already open above us means the
   // walk has come round a cycle; the pair is equal exactly if everything else
   // about it is, which the frames still open are in the middle of deciding.
-  if (
-    isObjectLike(val1) &&
-    isObjectLike(val2) &&
-    hasPair(seen, val1 as WeakKey, val2 as WeakKey)
-  ) {
+  if (hasPair(seen, val1, val2)) {
     return true;
   }
 
@@ -88,9 +91,7 @@ function isEqualVal(
   // Every container is recorded, not only plain objects: an array, a Map or a
   // Set can hold itself just as easily, and those cycles used to run until the
   // depth cap threw instead of comparing as equal.
-  if (isObjectLike(val1) && isObjectLike(val2)) {
-    addPair(seen, val1 as WeakKey, val2 as WeakKey);
-  }
+  addPair(seen, val1, val2);
 
   if (isArray(val1)) {
     if (val1.length !== (val2 as unknown[]).length) {
@@ -203,6 +204,9 @@ function isEqualVal(
     }
 
     for (const key of keys1) {
+      if (!hasOwnKey(err2, key)) {
+        return false;
+      }
       if (
         !isEqualVal((val1 as any)[key], (val2 as any)[key], seen, depth + 1)
       ) {

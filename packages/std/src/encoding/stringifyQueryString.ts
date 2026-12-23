@@ -1,3 +1,5 @@
+import { checkDepth } from '../object/maxDepth';
+
 /**
  * Serializes an object to a URL query string in `qs` bracket notation.
  *
@@ -17,6 +19,7 @@
  * @param {object} obj The object to serialize. Must be a non-array object.
  * @returns {string} The query string, without a leading `?`.
  * @throws {TypeError} If `obj` is not a non-array object, or if it is circular.
+ * @throws {RangeError} If `obj` is nested deeper than 512 levels.
  *
  * @example
  * stringifyQueryString({ name: 'Ada', tags: ['a', 'b'], user: { name: 'x' } })
@@ -48,6 +51,8 @@ function append(
   key: string,
   value: unknown,
 ): void {
+  checkDepth(seen.length, 'stringifyQueryString');
+
   if (value === undefined) return;
   if (value === null) {
     parts.push(`${key}=`);

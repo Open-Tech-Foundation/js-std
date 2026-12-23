@@ -1,3 +1,4 @@
+import longTimeout from './longTimeout';
 export interface SleepOptions {
   /** Aborting this signal rejects the sleep and clears the pending timer. */
   signal?: AbortSignal;
@@ -21,7 +22,7 @@ export interface SleepOptions {
  *
  * @example
  * const controller = new AbortController();
- * setTimeout(() => controller.abort(), 100);
+ * longTimeout(() => controller.abort(), 100);
  * await sleep(5000, { signal: controller.signal }); // rejects after 100ms
  */
 export default function sleep(
@@ -37,11 +38,11 @@ export default function sleep(
 
   return new Promise<void>((resolve, reject) => {
     const onAbort = () => {
-      clearTimeout(timer);
+      timer.clear();
       reject(signal?.reason);
     };
 
-    const timer = setTimeout(() => {
+    const timer = longTimeout(() => {
       signal?.removeEventListener('abort', onAbort);
       resolve();
     }, ms);

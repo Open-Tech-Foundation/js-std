@@ -25,7 +25,9 @@ export default async function* streamToLines(
 ): AsyncGenerator<string> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
-  let buffer = '';
+  // The unfinished line, kept in pieces: searching or joining it again for each
+  // chunk would be quadratic when a long line arrives in many of them.
+  let pending: string[] = [];
 
   try {
     while (true) {
@@ -35,24 +37,32 @@ export default async function* streamToLines(
         break;
       }
 
-      buffer +=
+      const chunk =
         typeof value === 'string'
           ? value
           : decoder.decode(value, { stream: true });
 
-      let index = buffer.indexOf('\n');
+      let start = 0;
+      let index = chunk.indexOf('\n');
 
       while (index !== -1) {
-        const line = buffer.slice(0, index);
-        buffer = buffer.slice(index + 1);
+        pending.push(chunk.slice(start, index));
+        const line = pending.join('');
+        pending = [];
 
         yield line.endsWith('\r') ? line.slice(0, -1) : line;
 
-        index = buffer.indexOf('\n');
+        start = index + 1;
+        index = chunk.indexOf('\n', start);
+      }
+
+      if (start < chunk.length) {
+        pending.push(chunk.slice(start));
       }
     }
 
-    buffer += decoder.decode(EMPTY);
+    pending.push(decoder.decode(EMPTY));
+    const buffer = pending.join('');
 
     // Whatever is left is a final line only if it is not empty, so a trailing
     // newline does not invent one.

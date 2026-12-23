@@ -39,7 +39,7 @@ timingSafeEqual(
 
 `true` when both values hold the same bytes, otherwise `false`.
 
-Strings are compared by their UTF-8 bytes. The comparison always scans the longer of the
+Two strings are compared by their code units; a string and a buffer by the string's UTF-8 bytes. The comparison always scans the longer of the
 two inputs, so the running time reveals nothing beyond the input lengths — which are not
 secret for digests of a fixed size.
 

@@ -1,6 +1,7 @@
 import compact from '../array/compact';
 import isArray from '../types/isArray';
 import isNumber from '../types/isNumber';
+import isPrimitive from '../types/isPrimitive';
 import isString from '../types/isString';
 import isSymbol from '../types/isSymbol';
 
@@ -25,7 +26,7 @@ export type PropertyPath = string | unknown[];
 export default function toPath(val: PropertyPath | number | symbol): unknown[] {
   if (isString(val)) {
     const res = [];
-    const regex = /\[(\d+)\]|\[(-?\d+\.?\d+)\]|([^.[\]]+)/g;
+    const regex = /\[(-?\d+(?:\.\d+)?)\]|([^.[\]]+)/g;
     const matches = val.matchAll(regex);
     for (const m of matches) {
       res.push(compact(m)[1]);
@@ -35,7 +36,12 @@ export default function toPath(val: PropertyPath | number | symbol): unknown[] {
   }
 
   if (isArray(val)) {
-    return [...val];
+    // Settle every segment on a real property key once. A nested array or an
+    // object would otherwise be coerced again at each use, after any check on
+    // it — `['__proto__']` is not the string `'__proto__'` but names it.
+    return Array.from(val, (segment) =>
+      isPrimitive(segment) ? segment : String(segment),
+    );
   }
 
   if (isSymbol(val)) {

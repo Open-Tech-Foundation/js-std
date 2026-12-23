@@ -1,3 +1,6 @@
+/** The number of entries below which `set` never sweeps for expired ones. */
+const MIN_PRUNE_SIZE = 128;
+
 interface Entry<V> {
   value: V;
   expiresAt: number;
@@ -33,6 +36,7 @@ export interface TtlCacheSetOptions {
 export default class TtlCache<K, V> {
   private readonly map = new Map<K, Entry<V>>();
   private readonly ttl: number;
+  private pruneAt = MIN_PRUNE_SIZE;
 
   /**
    * @param ttl How long an entry stays valid, in milliseconds.
@@ -95,6 +99,13 @@ export default class TtlCache<K, V> {
     }
 
     this.map.set(key, { value, expiresAt: Date.now() + ttl });
+
+    // A cache that is only ever written to would otherwise keep every expired
+    // entry. Waiting for the size to double keeps the sweep cheap per `set`.
+    if (this.map.size > this.pruneAt) {
+      this.prune();
+      this.pruneAt = Math.max(MIN_PRUNE_SIZE, this.map.size * 2);
+    }
 
     return this;
   }

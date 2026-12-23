@@ -1,5 +1,5 @@
-import isEqual from '../assert/isEqual';
 import unique from './unique';
+import createValueCounter from './valueCounter';
 
 /**
  * Creates an array of unique values that are included in all given arrays.
@@ -28,14 +28,19 @@ export default function intersection<T>(
   const byFlag = typeof by === 'function';
   const [first, ...rest] = collections;
 
+  const others = rest.map((collection) => {
+    const values = createValueCounter();
+
+    for (const item of collection) {
+      values.add(byFlag ? by(item) : item);
+    }
+
+    return values;
+  });
+
   const result = first.filter((val) => {
-    const v1 = byFlag ? by(val) : val;
-    return rest.every((c) => {
-      return c.some((item) => {
-        const v2 = byFlag ? by(item) : item;
-        return isEqual(v1, v2);
-      });
-    });
+    const key = byFlag ? by(val) : val;
+    return others.every((values) => values.has(key));
   });
 
   return unique(result);

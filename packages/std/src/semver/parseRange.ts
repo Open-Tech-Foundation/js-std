@@ -55,6 +55,12 @@ function parsePartial(input: string): PartialVersion | null {
   const minor = major === null ? null : segment(match[2]);
   const patch = minor === null ? null : segment(match[3]);
 
+  if (
+    ![major, minor, patch].every((n) => n === null || Number.isSafeInteger(n))
+  ) {
+    return null;
+  }
+
   return {
     major,
     minor,

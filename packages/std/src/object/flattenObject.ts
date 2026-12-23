@@ -2,12 +2,15 @@ import isArray from '../types/isArray';
 import isPlainObject from '../types/isPlainObject';
 import fromPath from './fromPath';
 import isUnsafeKey from './isUnsafeKey';
+import { checkDepth } from './maxDepth';
 
 function walk(
   val: unknown,
   path: (string | number)[],
   out: Record<string, unknown>,
 ): void {
+  checkDepth(path.length, 'flattenObject');
+
   const branch = isPlainObject(val) || isArray(val);
 
   if (!branch) {

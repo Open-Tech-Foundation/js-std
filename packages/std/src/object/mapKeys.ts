@@ -22,7 +22,8 @@ export default function mapKeys<T extends object>(
 
   for (const key of keys) {
     const val = obj[key as keyof T];
-    const newKey = fn(val, key);
+    const mapped = fn(val, key);
+    const newKey = typeof mapped === 'symbol' ? mapped : String(mapped);
     if (isUnsafeKey(newKey)) {
       continue;
     }

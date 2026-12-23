@@ -14,7 +14,7 @@ export default function zip<T>(...arrays: T[][]): (T | undefined)[][] {
     return [];
   }
 
-  const maxLen = Math.max(...arrays.map((a) => a.length));
+  const maxLen = arrays.reduce((len, a) => Math.max(len, a.length), 0);
   const result: (T | undefined)[][] = [];
 
   for (let i = 0; i < maxLen; i++) {
