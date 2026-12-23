@@ -78,6 +78,17 @@ const KNOWN_ISSUES = [
       '`Temporal` optional and leaves them out of its release builds.',
   },
   {
+    engines: ['node20'],
+    match: /Security > linear time on hostile strings > wordWrap with hard/,
+    requires: null,
+    affects: ['wordWrap', 'stringWidth', 'stringReverse'],
+    category: 'runtime-deviation',
+    reason:
+      "Node.js 20's `Intl.Segmenter` takes quadratic time, so splitting a very long string into " +
+      'characters is slow. Results are correct. Node.js 20 is no longer maintained, and later ' +
+      'versions are fast.',
+  },
+  {
     engines: ['esrun'],
     match: /TtlCache > expires an entry once its lifetime passes/,
     requires: null,

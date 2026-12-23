@@ -277,13 +277,17 @@ describe('Security > linear time on hostile strings', () => {
   });
 
   test('streamToLines with one long line in many chunks', async () => {
+    // Pulled rather than queued up front: Node.js 20 is slow to take chunks off
+    // a long queue, which is not what this measures.
+    let sent = 0;
     const stream = new ReadableStream<string>({
-      start(controller) {
-        for (let i = 0; i < 50_000; i++) {
+      pull(controller) {
+        if (sent++ < 50_000) {
           controller.enqueue('a'.repeat(20));
+        } else {
+          controller.enqueue('\r\nb\n\nc');
+          controller.close();
         }
-        controller.enqueue('\r\nb\n\nc');
-        controller.close();
       },
     });
     const start = performance.now();

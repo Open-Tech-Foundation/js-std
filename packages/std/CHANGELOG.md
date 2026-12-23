@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Documented that `wordWrap` with `hard`, `stringWidth` and `stringReverse` are slow on very long strings on Node.js 20, which is no longer maintained.
+
 ### Fixed
 
 - Fixed `formatList` throwing, instead of falling back to English, on a runtime with no `Intl` at all, such as LLRT 0.10.
