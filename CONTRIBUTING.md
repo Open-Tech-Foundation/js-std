@@ -24,6 +24,8 @@ This project is under the organization called [Open Tech Foundation](https://git
 
 ## Reporting Issues
 
+**Found a security vulnerability?** Do not open a public issue; follow the [Security Policy](./SECURITY.md) instead.
+
 There is no strict guides to creating an issue in the Github issue tracker.
 
 - The issue can be a `Bug`, `Feature Request`, `Suggestions`, `Question`, etc.
