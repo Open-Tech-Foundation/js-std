@@ -767,6 +767,25 @@ export default class DateTime {
     );
   }
 
+  /**
+   * Whether both fall in the same year, month, day or other unit, going by this
+   * instance's time zone. `isSame(other, 'month')` compares the year too.
+   */
+  isSame(
+    other: DateTime,
+    unit: DateTimePeriod,
+    options: WeekOptions = {},
+  ): boolean {
+    if (!(other instanceof DateTime)) {
+      throw new TypeError('The other value must be a DateTime.');
+    }
+
+    return (
+      this.startOf(unit, options).ms ===
+      other.withTimeZone(this.zone).startOf(unit, options).ms
+    );
+  }
+
   isBefore(other: DateTime): boolean {
     return this.compare(other) === -1;
   }

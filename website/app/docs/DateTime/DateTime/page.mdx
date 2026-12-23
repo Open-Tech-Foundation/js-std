@@ -85,6 +85,7 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | `diff(other, unit)`      | `number`   | Signed `this − other`.                                |
 | `compare(other)`         | `-1 \| 0 \| 1` | Orders by instant, ignoring zone.                 |
 | `equals(other)`          | `boolean`  | Same instant **and** zone.                            |
+| `isSame(other, unit, options?)` | `boolean` | Whether both fall in the same unit, in this instance's zone. |
 | `isBefore` `isAfter`     | `boolean`  | Instant comparison.                                   |
 | `isBetween(start, end)`  | `boolean`  | Inclusive of both bounds.                             |
 | `format(pattern, locale?)` | `string` | Token formatting.                                     |
@@ -132,6 +133,17 @@ for (const date of DateTime.range(start, end, { step: { months: 1 }, inclusiveEn
 ```
 
 Every value is measured from `start`, so a short month does not shift the ones after it. Values are produced one at a time.
+
+## Comparing by unit
+
+`isSame` covers checks such as "is it today" or "is it this week":
+
+```ts
+const now = DateTime.now('Asia/Kolkata');
+
+now.isSame(dt, 'day');                      // today, in India
+now.isSame(dt, 'week', { weekStartsOn: 7 }); // this week, starting on Sunday
+```
 
 ## Time zones and DST
 

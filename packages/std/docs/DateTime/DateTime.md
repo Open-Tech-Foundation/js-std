@@ -35,6 +35,7 @@ Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `In
 - `startOf(unit, { weekStartsOn }?)` / `endOf(unit, { weekStartsOn }?)` — truncate. Weeks start on Monday (`1`) by default, and `7` is Sunday; `endOf` returns the last millisecond.
 - `diff(other, unit)` — signed `this − other`.
 - `compare(other)`, `equals(other)`, `isBefore(other)`, `isAfter(other)`, `isBetween(start, end)`.
+- `isSame(other, unit, { weekStartsOn }?)` — whether both fall in the same unit, in this instance's zone.
 - `format(pattern, locale?)`, `toLocaleString(locale?, options?)`.
 - `toISOString()`, `toJSON()`, `toString()`, `toDate()`, `valueOf()`, `toTemporal()`.
 
