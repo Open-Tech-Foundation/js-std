@@ -580,6 +580,18 @@ export default class DateTime {
     switch (unit) {
       case 'millisecond':
         return this;
+      // Measured back from the instant rather than rebuilt from the wall clock,
+      // which reads the same twice in an hour repeated by a DST change.
+      case 'hour':
+      case 'minute':
+      case 'second': {
+        const past =
+          (unit === 'hour' ? civil.minute * MS.minute : 0) +
+          (unit === 'second' ? 0 : civil.second * MS.second) +
+          civil.millisecond;
+
+        return new DateTime(this.ms - past, { timeZone: this.zone });
+      }
       case 'year':
         fields.month = 1;
         fields.day = 1;
@@ -600,18 +612,9 @@ export default class DateTime {
       }
     }
 
-    if (unit !== 'hour' && unit !== 'minute' && unit !== 'second') {
-      fields.hour = 0;
-    }
-
-    if (unit !== 'minute' && unit !== 'second') {
-      fields.minute = 0;
-    }
-
-    if (unit !== 'second') {
-      fields.second = 0;
-    }
-
+    fields.hour = 0;
+    fields.minute = 0;
+    fields.second = 0;
     fields.millisecond = 0;
 
     return new DateTime(fields, { timeZone: this.zone });

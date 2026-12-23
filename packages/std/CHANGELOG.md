@@ -62,6 +62,7 @@
 
 ### Fixed
 
+- Fixed `DateTime`'s `startOf` and `endOf` for hours, minutes and seconds landing an hour early in the hour repeated when the clocks go back.
 - Fixed `Decimal`'s `floor` and `ceil` moving a whole number written with trailing zeros (`floor('-1.0')` gave `-2`), and `modulo` being inexact for large values.
 - Fixed `round` returning `NaN` for numbers JavaScript prints with an exponent, such as `1e-7` and `1e21`.
 - Fixed `omit` throwing when a path runs through `null` or `undefined`.
