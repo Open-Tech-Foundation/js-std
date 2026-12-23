@@ -67,6 +67,39 @@ const ORDER = [
  */
 const KNOWN_ISSUES = [
   {
+    match:
+      /^(?:DateTime|Duration)\b|^Json > (?:isJSONValue > objects|tryStringifyJSON > temporal)/,
+    requires: 'Intl.DateTimeFormat',
+    affects: ['DateTime', 'Duration.between'],
+    category: 'missing-capability',
+    reason:
+      'Time zones need `Intl.DateTimeFormat`, so without it `DateTime` throws an error saying so, ' +
+      'as do the parts of `Duration` that measure from a date. LLRT 0.10 made `Intl` and ' +
+      '`Temporal` optional and leaves them out of its release builds.',
+  },
+  {
+    engines: ['esrun'],
+    match: /TtlCache > expires an entry once its lifetime passes/,
+    requires: null,
+    affects: ['sleep', 'TtlCache'],
+    category: 'runtime-deviation',
+    reason:
+      '`setTimeout` counts its delay from the start of the current tick rather than from the ' +
+      'call, so a timer set after synchronous work fires early by as long as that work took. ' +
+      'The fix belongs in the runtime.',
+  },
+  {
+    engines: ['llrt'],
+    match:
+      /Security > (?:linear time on hostile strings > Decimal|nesting depth > isJSONValue)/,
+    requires: null,
+    affects: ['Decimal', 'isJSONValue'],
+    category: 'runtime-deviation',
+    reason:
+      'LLRT caps `JSON.parse` at 1,024 nested levels and a `BigInt` at about a million bits, below ' +
+      'the sizes these tests use. Ordinary values are unaffected.',
+  },
+  {
     // LLRT exposes an early Temporal implementation, but its zoned-date-time
     // fields, offsets, transitions and millisecond rounding do not agree with
     // the current Temporal specification. Keep this scoped to LLRT: these are
@@ -95,9 +128,19 @@ const KNOWN_ISSUES = [
   },
   {
     engines: ['llrt'],
-    match: /Object > the recursion depth cap/,
+    match:
+      /Object > the recursion depth cap|diffObject > handles inherited names|Security > nesting depth > flattenObject/,
     requires: null,
-    affects: ['clone', 'isEqual', 'deepFreeze', 'merge', 'mergeAll'],
+    affects: [
+      'clone',
+      'isEqual',
+      'deepFreeze',
+      'merge',
+      'mergeAll',
+      'diffObject',
+      'flattenObject',
+      'stringifyQueryString',
+    ],
     category: 'runtime-deviation',
     reason:
       "LLRT exhausts its JavaScript stack before the library's documented 512-level recursion limit, " +
@@ -106,12 +149,12 @@ const KNOWN_ISSUES = [
   {
     engines: ['llrt'],
     match:
-      /Object > prototype pollution > (?:own __proto__ keys never become a prototype|flattenObject drops unsafe branches at any depth|a flatten -> unflatten round trip stays clean)/,
+      /Object > prototype pollution > (?:own __proto__ keys never become a prototype|flattenObject drops unsafe branches at any depth|a flatten -> unflatten round trip stays clean|clone keeps unsafe keys as plain data)/,
     requires: null,
     affects: ['flattenObject', 'unflattenObject'],
     category: 'runtime-deviation',
     reason:
-      'LLRT does not preserve own `__proto__` data properties with standard object semantics, so the ' +
+      "LLRT's `JSON.parse` drops own `__proto__` properties instead of keeping them as data, so the " +
       'prototype-safety cases cannot be represented correctly. The fix belongs in LLRT.',
   },
   {

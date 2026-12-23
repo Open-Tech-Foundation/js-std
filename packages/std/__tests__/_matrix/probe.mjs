@@ -19,6 +19,18 @@ const works = (fn) => {
 const caps = {
   'Intl.Segmenter':
     has(globalThis.Intl) && typeof globalThis.Intl.Segmenter === 'function',
+  // The least `DateTime` needs: a clock reading in a named time zone.
+  'Intl.DateTimeFormat': works(
+    () =>
+      new globalThis.Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      })
+        .formatToParts(0)
+        .find((part) => part.type === 'hour')?.value === '05',
+  ),
   // Presence of the constructor says nothing here: a runtime built without the
   // name tables still exposes `Intl.DateTimeFormat`, silently ignores `month`
   // and `weekday`, and hands back a numeric date. Only a call reveals it.

@@ -9,6 +9,7 @@ const reads = (input: string, pattern: string, options?: any) =>
 
 // LLRT's `Intl` gives no month or weekday names, so there is nothing to match.
 const hasNames =
+  typeof globalThis.Intl?.DateTimeFormat === 'function' &&
   new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(
     new Date(0),
   ) === 'January';

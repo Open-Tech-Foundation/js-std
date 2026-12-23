@@ -853,7 +853,7 @@ describe('Duration.toRelative', () => {
 });
 
 describe('Duration formatting without Intl', () => {
-  const intl = globalThis.Intl as Record<string, unknown>;
+  const intl = (globalThis.Intl ?? {}) as Record<string, unknown>;
   const duration = intl.DurationFormat;
   const relative = intl.RelativeTimeFormat;
 

@@ -2,9 +2,11 @@ import { describe, expect, test } from 'runtime:test';
 
 import { DateTime } from '../../src';
 
-const dt = new DateTime('2026-07-29T14:30:00');
+// Made inside the tests: a runtime without `Intl` cannot build one, and throwing
+// here would take the whole matrix bundle down.
+const at = () => new DateTime('2026-07-29T14:30:00');
 const same = (other: string, unit: any, options?: any) =>
-  dt.isSame(new DateTime(other), unit, options);
+  at().isSame(new DateTime(other), unit, options);
 
 describe('DateTime.isSame', () => {
   test('compares the unit and everything above it', () => {
@@ -33,17 +35,17 @@ describe('DateTime.isSame', () => {
   });
 
   test('tells the two passes of a repeated hour apart', () => {
-    const at = (disambiguation: 'earlier' | 'later') =>
+    const pass = (disambiguation: 'earlier' | 'later') =>
       new DateTime('2026-11-01T01:30', {
         timeZone: 'America/New_York',
         disambiguation,
       });
-    expect(at('earlier').isSame(at('later'), 'hour')).toBe(false);
-    expect(at('earlier').isSame(at('later'), 'day')).toBe(true);
+    expect(pass('earlier').isSame(pass('later'), 'hour')).toBe(false);
+    expect(pass('earlier').isSame(pass('later'), 'day')).toBe(true);
   });
 
   test('rejects bad arguments', () => {
-    expect(() => dt.isSame('2026-07-29' as any, 'day')).toThrow(TypeError);
+    expect(() => at().isSame('2026-07-29' as any, 'day')).toThrow(TypeError);
     expect(() => same('2026-07-29', 'days')).toThrow(RangeError);
   });
 });

@@ -99,6 +99,24 @@ export function test(name: string, fn?: TestFn): void {
   current.children.push({ name, fn, isTest: true });
 }
 
+/**
+ * Registers one test per row, filling each `%s` in the name from the row. An
+ * array row is spread over the arguments, as `runtime:test` does.
+ */
+test.each =
+  <T>(rows: readonly T[]) =>
+  (name: string, fn: (...args: any[]) => unknown): void => {
+    for (const row of rows) {
+      const args = Array.isArray(row) ? row : [row];
+      let next = 0;
+
+      test(
+        name.replace(/%s/g, () => String(args[next++])),
+        () => fn(...args),
+      );
+    }
+  };
+
 export const it = test;
 
 export const beforeEach = (fn: Hook) => void current.beforeEach.push(fn);

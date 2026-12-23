@@ -2,9 +2,11 @@ import { describe, expect, test } from 'runtime:test';
 
 import { DateTime } from '../../src';
 
-const relativeTo = new DateTime('2026-07-29T12:00:00');
+// Made inside the tests: a runtime without `Intl` cannot build one, and throwing
+// here would take the whole matrix bundle down.
+const noon = () => new DateTime('2026-07-29T12:00:00');
 const say = (iso: string, options: any = {}) =>
-  new DateTime(iso).toRelative('en-US', { relativeTo, ...options });
+  new DateTime(iso).toRelative('en-US', { relativeTo: noon(), ...options });
 
 describe('DateTime.toRelative', () => {
   test('uses the largest unit with a whole step in it', () => {
@@ -47,13 +49,13 @@ describe('DateTime.toRelative', () => {
   });
 
   test('falls back to English without Intl.RelativeTimeFormat', () => {
-    const intl = globalThis.Intl as Record<string, unknown>;
+    const intl = (globalThis.Intl ?? {}) as Record<string, unknown>;
     const original = intl.RelativeTimeFormat;
     intl.RelativeTimeFormat = undefined;
     try {
-      expect(new DateTime('2026-04-20').toRelative('fr', { relativeTo })).toBe(
-        '3 months ago',
-      );
+      expect(
+        new DateTime('2026-04-20').toRelative('fr', { relativeTo: noon() }),
+      ).toBe('3 months ago');
       expect(say('2027-02-01', { unit: 'quarter' })).toBe('in 2 quarters');
     } finally {
       intl.RelativeTimeFormat = original;
