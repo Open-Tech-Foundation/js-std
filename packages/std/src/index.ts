@@ -344,6 +344,7 @@ export type { InRangeOptions } from './number/inRange';
 export { default as round } from './number/round';
 export { default as formatOrdinal } from './number/formatOrdinal';
 export { default as formatBytes } from './number/formatBytes';
+export { default as parseBytes } from './number/parseBytes';
 export { default as formatCurrency } from './number/formatCurrency';
 export type { FormatCurrencyOptions } from './number/formatCurrency';
 export { default as formatCompact } from './number/formatCompact';

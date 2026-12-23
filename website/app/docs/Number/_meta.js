@@ -1,5 +1,6 @@
 export default {
   formatBytes: 'formatBytes',
+  parseBytes: 'parseBytes',
   formatCompact: 'formatCompact',
   formatNumber: 'formatNumber',
   formatCurrency: 'formatCurrency',

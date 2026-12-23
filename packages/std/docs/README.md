@@ -244,6 +244,7 @@
 ## Number
 
 - [formatBytes](./Number/formatBytes.md)
+- [parseBytes](./Number/parseBytes.md)
 - [formatCompact](./Number/formatCompact.md)
 - [formatCurrency](./Number/formatCurrency.md)
 - [formatNumber](./Number/formatNumber.md)
