@@ -400,6 +400,10 @@ export { default as filterStream } from './streams/filterStream';
 export { default as concatStreams } from './streams/concatStreams';
 export { default as mergeStreams } from './streams/mergeStreams';
 
+// Collections
+export { default as PriorityQueue } from './collections/PriorityQueue';
+export type { PriorityQueueOptions } from './collections/PriorityQueue';
+
 // Cache
 export { default as LruCache } from './cache/LruCache';
 export { default as TtlCache } from './cache/TtlCache';

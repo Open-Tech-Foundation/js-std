@@ -58,6 +58,10 @@
 - [LruCache](./Cache/LruCache.md)
 - [TtlCache](./Cache/TtlCache.md)
 
+## Collections
+
+- [PriorityQueue](./Collections/PriorityQueue.md)
+
 ## Colors
 
 - [color](./Colors/color.md)

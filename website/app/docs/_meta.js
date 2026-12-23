@@ -4,6 +4,7 @@ export default {
   Array: 'Array',
   Assert: 'Assert',
   Cache: 'Cache',
+  Collections: 'Collections',
   Colors: 'Colors',
   Concurrency: 'Concurrency',
   Crypto: 'Crypto',

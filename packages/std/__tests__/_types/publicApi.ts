@@ -62,6 +62,7 @@ import type {
   PadOptions,
   PollRunOptions,
   Primitive,
+  PriorityQueueOptions,
   PromiseResolvers,
   PropertyPath,
   RGBA,
@@ -95,6 +96,7 @@ import type {
   WordWrapOptions,
 } from '../../src';
 import {
+  PriorityQueue,
   TtlCache,
   batchRun,
   color,
@@ -568,6 +570,10 @@ accepts<Record<string, unknown> | undefined>(
 );
 // --- Collections, limits and combinatorics ----------------------------------
 
+const queueOpts: PriorityQueueOptions<{ p: number }> = {
+  compare: (a, b) => a.p - b.p,
+};
+accepts<{ p: number } | undefined>(new PriorityQueue([], queueOpts).pop());
 accepts<StreamToTextOptions>({ maxBytes: 1 });
 accepts<StreamToBytesOptions>({ maxBytes: 1 });
 accepts<StreamToArrayOptions>({ maxItems: 1 });
