@@ -315,6 +315,7 @@
 - [capitalize](./String/capitalize.md)
 - [constantCase](./String/constantCase.md)
 - [dedent](./String/dedent.md)
+- [naturalCompare](./String/naturalCompare.md)
 - [escapeHTML](./String/escapeHTML.md)
 - [escapeRegExp](./String/escapeRegExp.md)
 - [formatList](./String/formatList.md)

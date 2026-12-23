@@ -33,6 +33,8 @@ export { default as slugify } from './string/slugify';
 export { default as formatList } from './string/formatList';
 export type { FormatListOptions } from './string/formatList';
 export { default as dedent } from './string/dedent';
+export { default as naturalCompare } from './string/naturalCompare';
+export type { NaturalCompareOptions } from './string/naturalCompare';
 export { default as levenshtein } from './string/levenshtein';
 
 // Array

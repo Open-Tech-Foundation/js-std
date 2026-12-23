@@ -3,6 +3,7 @@ export default {
   capitalize: 'capitalize',
   constantCase: 'constantCase',
   dedent: 'dedent',
+  naturalCompare: 'naturalCompare',
   escapeHTML: 'escapeHTML',
   unescapeHTML: 'unescapeHTML',
   escapeRegExp: 'escapeRegExp',

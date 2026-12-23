@@ -55,6 +55,7 @@ import type {
   MemoizeRunFn,
   MemoizeRunOptions,
   MoveOptions,
+  NaturalCompareOptions,
   OKLCH,
   ObjectChange,
   OrderTuples,
@@ -132,6 +133,7 @@ import {
   mapAsync,
   memoizeRun,
   move,
+  naturalCompare,
   paceRun,
   pad,
   pollRun,
@@ -573,6 +575,7 @@ accepts<boolean>(isJSONValue({ a: 1 }));
 accepts<Record<string, unknown> | undefined>(
   tryParseJSON('{"a":1}', undefined, jsonParseOpts),
 );
+
 // --- Collections, limits and combinatorics ----------------------------------
 
 const queueOpts: PriorityQueueOptions<{ p: number }> = {
@@ -581,6 +584,8 @@ const queueOpts: PriorityQueueOptions<{ p: number }> = {
 accepts<{ p: number } | undefined>(new PriorityQueue([], queueOpts).pop());
 accepts<string | undefined>(new Deque(['a']).shift());
 accepts<ObjectChange[]>(diffObject({ a: 1 }, { a: 2 }));
+const naturalOpts: NaturalCompareOptions = { locale: 'sv' };
+accepts<-1 | 0 | 1>(naturalCompare('a', 'b', naturalOpts));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "naturalCompare — String",
+  description: "Compares two strings the way a person would order them, so file2 comes before file10."
+};
+
+# naturalCompare
+
+🔢 Compares two strings the way a person would order them, so `file2` comes before `file10`.
+
+## Syntax
+
+```ts
+import { naturalCompare } from '@opentf/std';
+naturalCompare(a: string, b: string, options?: { locale?: string }): -1 | 0 | 1;
+```
+
+## Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| a | `string` | The first string. |
+| b | `string` | The second string. |
+| options.locale | `string` | The locale whose alphabet orders the text (default `'en'`). |
+
+## Returns
+
+Negative when `a` comes first, positive when `b` does.
+
+Throws an `Error` if the runtime does not provide `Intl.Collator`.
+
+Each run of digits is compared as a whole number, however long it is. A `-` or a `.` is read as punctuation, not as part of a number.
+
+## Examples
+
+```ts
+['file10', 'file2', 'file1'].sort((a, b) => naturalCompare(a, b))
+//=> ['file1', 'file2', 'file10']
+```
+
+## Related
+
+- [sort](/docs/Array/sort)
