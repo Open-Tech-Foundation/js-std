@@ -17,6 +17,7 @@ import type {
   CivilFields,
   DateTimeFields,
   DateTimeOptions,
+  DateTimeRangeOptions,
   DateTimeUnit,
   DurationLike,
 } from './types';
@@ -367,6 +368,73 @@ export default class DateTime {
 
   get epochMs(): number {
     return this.ms;
+  }
+
+  /**
+   * Steps from `start` towards `end`, which is left out unless `inclusiveEnd`
+   * is set.
+   *
+   * Every value is measured from `start` rather than from the one before it, so
+   * monthly steps from 31 January give 28 February and then 31 March. Values are
+   * produced one at a time. There are none when `end` is not ahead of `start` in
+   * the direction of the step.
+   *
+   * @throws {TypeError} When either bound is not a `DateTime`.
+   * @throws {RangeError} When the step does not move.
+   */
+  static range(
+    start: DateTime,
+    end: DateTime,
+    options: DateTimeRangeOptions = {},
+  ): Generator<DateTime> {
+    if (!(start instanceof DateTime) || !(end instanceof DateTime)) {
+      throw new TypeError('The start and end must be DateTime values.');
+    }
+
+    const { step = { days: 1 }, inclusiveEnd = false } = options;
+    // Eagerly, so a step that is zero or invalid throws here.
+    const direction = start.add(step).compare(start);
+
+    if (direction === 0) {
+      throw new RangeError('The step must not be zero.');
+    }
+
+    return DateTime.steps(start, end, step, direction, inclusiveEnd);
+  }
+
+  private static *steps(
+    start: DateTime,
+    end: DateTime,
+    step: DurationLike,
+    direction: -1 | 1,
+    inclusiveEnd: boolean,
+  ): Generator<DateTime> {
+    let current = start;
+
+    for (let count = 1; ; count++) {
+      const left = end.compare(current) * direction;
+
+      if (left < 0 || (left === 0 && !inclusiveEnd)) {
+        return;
+      }
+
+      yield current;
+
+      const shift: DurationLike = {};
+
+      for (const key of DURATION_KEYS) {
+        shift[key] = (step[key] ?? 0) * count;
+      }
+
+      const next = start.add(shift);
+
+      // Units of opposite sign can cancel out along the way.
+      if (next.compare(current) !== direction) {
+        throw new RangeError('The step must always move in one direction.');
+      }
+
+      current = next;
+    }
   }
 
   /**

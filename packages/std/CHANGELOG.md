@@ -8,6 +8,7 @@
 - Added `PriorityQueue`, a stable binary heap, in a new `Collections` module.
 - Added `Deque`, a queue with constant-time adds and removes at both ends.
 - Added `diffObject`, which lists what was added, removed or changed between two values, with paths that `get`, `set` and `unset` accept.
+- Added `DateTime.range`, which steps lazily between two dates by any duration.
 - `retryRun` now covers the four gaps in a production retry: `jitter` (0–1, default `0`) randomizes each wait within ±that fraction of the computed delay so clients that failed together stop retrying at the same moment; `signal` aborts the retry — including mid-wait — and rejects with `signal.reason`; `shouldRetry(error, attempt)` (may be async) skips retrying errors that will never succeed, such as a `400` versus a `503`; and `respectRetryAfter` (default `false`) raises a shorter computed wait to the server's `Retry-After` value, accepting seconds, HTTP dates, `retryAfter` (seconds) / `retryAfterMs` properties, and header shapes under `headers` or a nested `response`. Synchronous throws from the retried function are now retried rather than escaping the loop.
 
 ### Changed

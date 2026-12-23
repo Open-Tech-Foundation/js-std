@@ -62,6 +62,14 @@ export interface RelativeToOptions {
   relativeTo?: DateTime;
 }
 
+/** Options for `DateTime.range`. */
+export interface DateTimeRangeOptions {
+  /** How far apart the values are. Defaults to one day. Negative to go back. */
+  step?: DurationLike;
+  /** Include `end` itself when a step lands on it. Defaults to `false`. */
+  inclusiveEnd?: boolean;
+}
+
 /** Options for `Duration.between`. */
 export interface DurationBetweenOptions {
   /** The coarsest unit to express the result in. Defaults to `'day'`. */

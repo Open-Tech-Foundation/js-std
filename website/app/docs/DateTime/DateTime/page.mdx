@@ -57,6 +57,7 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | ----------------------- | ------------ | -------------------------------------------------- |
 | `DateTime.now(tz?)`     | `DateTime`   | The current time.                                   |
 | `DateTime.compare(a, b)`| `-1 \| 0 \| 1` | Comparator for `Array.prototype.sort`.            |
+| `DateTime.range(start, end, options?)` | `Generator<DateTime>` | Steps from `start` up to, but not including, `end`. |
 | `DateTime.hasTemporal`  | `boolean`    | Whether this runtime provides Temporal.             |
 | `DateTime.fromTemporal(v)` | `DateTime` | From a `Temporal.ZonedDateTime` or `Temporal.Instant`. |
 
@@ -115,6 +116,22 @@ new DateTime('2026-01-31').add({ months: 1 }).format('yyyy-MM-dd'); //=> '2026-0
 
 `diff` counts **whole** units for `year`, `month`, `week` and `day`, truncated toward
 zero, and returns fractional elapsed time for `hour` and below.
+
+## Stepping through dates
+
+`DateTime.range` steps a day at a time unless told otherwise. Set `step` to any duration, negative to go back, and `inclusiveEnd` to keep the end:
+
+```ts
+const start = new DateTime('2025-01-31');
+const end = new DateTime('2025-04-30');
+
+for (const date of DateTime.range(start, end, { step: { months: 1 }, inclusiveEnd: true })) {
+  console.log(date.format('yyyy-MM-dd'));
+}
+// 2025-01-31, 2025-02-28, 2025-03-31, 2025-04-30
+```
+
+Every value is measured from `start`, so a short month does not shift the ones after it. Values are produced one at a time.
 
 ## Time zones and DST
 

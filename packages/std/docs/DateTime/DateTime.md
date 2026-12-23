@@ -19,6 +19,7 @@ Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `In
 
 - `DateTime.now(timeZone?)` — the current time.
 - `DateTime.compare(a, b)` — comparator for `Array.prototype.sort`.
+- `DateTime.range(start, end, { step, inclusiveEnd }?)` — steps from `start` up to `end`, a day at a time by default. Lazy; `end` is left out unless `inclusiveEnd` is set.
 - `DateTime.hasTemporal` — whether this runtime provides Temporal.
 - `DateTime.fromTemporal(value)` — from a `Temporal.ZonedDateTime` or `Temporal.Instant`.
 

@@ -34,6 +34,7 @@ import type {
   ColorSourceFormat,
   ColorWCAGLevelOptions,
   ConcurrencyOptions,
+  DateTimeRangeOptions,
   DeepReadonly,
   EncodeBase32Options,
   EncodeBase64UrlOptions,
@@ -97,6 +98,7 @@ import type {
   WordWrapOptions,
 } from '../../src';
 import {
+  DateTime,
   Deque,
   PriorityQueue,
   TtlCache,
@@ -579,6 +581,13 @@ const queueOpts: PriorityQueueOptions<{ p: number }> = {
 accepts<{ p: number } | undefined>(new PriorityQueue([], queueOpts).pop());
 accepts<string | undefined>(new Deque(['a']).shift());
 accepts<ObjectChange[]>(diffObject({ a: 1 }, { a: 2 }));
+const rangeOpts: DateTimeRangeOptions = {
+  step: { days: 2 },
+  inclusiveEnd: true,
+};
+accepts<Generator<DateTime>>(
+  DateTime.range(DateTime.now(), DateTime.now(), rangeOpts),
+);
 accepts<StreamToTextOptions>({ maxBytes: 1 });
 accepts<StreamToBytesOptions>({ maxBytes: 1 });
 accepts<StreamToArrayOptions>({ maxItems: 1 });
