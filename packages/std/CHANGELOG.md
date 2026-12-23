@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-23
+
 ### Added
 
 - Added limits to the stream collectors for untrusted sources: `maxBytes` on `streamToText` and `streamToBytes`, `maxItems` on `streamToArray`, and `maxLineLength` on `streamToLines`. Passing one cancels the stream and throws a `RangeError`. Unlimited by default, as before.
