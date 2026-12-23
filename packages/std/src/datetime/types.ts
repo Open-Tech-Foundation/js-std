@@ -11,6 +11,9 @@ export type DateTimeUnit =
   | 'second'
   | 'millisecond';
 
+/** The spans of the calendar `DateTime` can truncate to and count in. */
+export type DateTimePeriod = DateTimeUnit | 'quarter';
+
 /**
  * How to resolve a wall-clock time that a DST transition made ambiguous or
  * non-existent.
@@ -44,6 +47,12 @@ export interface DurationLike {
   milliseconds?: number;
 }
 
+/** A shift for `DateTime.add` and `subtract`, which also know quarters. */
+export interface DateTimeShift extends DurationLike {
+  /** Three months each. */
+  quarters?: number;
+}
+
 export interface DateTimeOptions {
   /** IANA time zone id. Defaults to `'UTC'`. */
   timeZone?: string;
@@ -71,7 +80,7 @@ export interface WeekOptions {
 /** Options for `DateTime.range`. */
 export interface DateTimeRangeOptions {
   /** How far apart the values are. Defaults to one day. Negative to go back. */
-  step?: DurationLike;
+  step?: DateTimeShift;
   /** Include `end` itself when a step lands on it. Defaults to `false`. */
   inclusiveEnd?: boolean;
 }

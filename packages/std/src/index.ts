@@ -259,7 +259,9 @@ export { default as Duration } from './datetime/Duration';
 export type {
   DateTimeFields,
   DateTimeOptions,
+  DateTimePeriod,
   DateTimeRangeOptions,
+  DateTimeShift,
   DateTimeUnit,
   Disambiguation,
   DurationBetweenOptions,

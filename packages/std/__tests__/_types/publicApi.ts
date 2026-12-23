@@ -35,7 +35,9 @@ import type {
   ColorWCAGLevelOptions,
   ConcurrencyOptions,
   Crc32Options,
+  DateTimePeriod,
   DateTimeRangeOptions,
+  DateTimeShift,
   DeepReadonly,
   EncodeBase32Options,
   EncodeBase64UrlOptions,
@@ -594,6 +596,9 @@ const crcOpts: Crc32Options = { previous: 1 };
 accepts<number>(crc32('a', crcOpts));
 const weekOpts: WeekOptions = { weekStartsOn: 7 };
 accepts<DateTime>(DateTime.now().startOf('week', weekOpts));
+const period: DateTimePeriod = 'quarter';
+const shift: DateTimeShift = { quarters: 1 };
+accepts<DateTime>(DateTime.now().add(shift).startOf(period));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

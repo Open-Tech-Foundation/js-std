@@ -17,12 +17,12 @@ import type {
   CivilFields,
   DateTimeFields,
   DateTimeOptions,
+  DateTimePeriod,
   DateTimeRangeOptions,
-  DateTimeUnit,
-  DurationLike,
+  DateTimeShift,
   WeekOptions,
 } from './types';
-import { DURATION_KEYS, MS, PLURAL, assertUnit } from './units';
+import { MS, SHIFT_KEYS, assertPeriod, shiftOf } from './units';
 
 /**
  * Normalises a wall-clock reading by round-tripping it through a UTC instant,
@@ -291,6 +291,11 @@ export default class DateTime {
     return this.fields.month;
   }
 
+  /** The quarter of the year, 1–4. */
+  get quarter(): number {
+    return Math.ceil(this.fields.month / 3);
+  }
+
   get day(): number {
     return this.fields.day;
   }
@@ -406,7 +411,7 @@ export default class DateTime {
   private static *steps(
     start: DateTime,
     end: DateTime,
-    step: DurationLike,
+    step: DateTimeShift,
     direction: -1 | 1,
     inclusiveEnd: boolean,
   ): Generator<DateTime> {
@@ -421,9 +426,9 @@ export default class DateTime {
 
       yield current;
 
-      const shift: DurationLike = {};
+      const shift: DateTimeShift = {};
 
-      for (const key of DURATION_KEYS) {
+      for (const key of SHIFT_KEYS) {
         shift[key] = (step[key] ?? 0) * count;
       }
 
@@ -441,7 +446,7 @@ export default class DateTime {
   /**
    * Adds a duration.
    *
-   * Calendar units (`years`, `months`, `weeks`, `days`) move the wall clock:
+   * Calendar units (`years`, `quarters`, `months`, `weeks`, `days`) move the wall clock:
    * adding a day across a DST boundary keeps the same local time and so may
    * advance 23 or 25 real hours. Exact units (`hours` and below) move the
    * instant and always advance exactly as much as asked. Month arithmetic
@@ -449,9 +454,10 @@ export default class DateTime {
    *
    * When both kinds are present the calendar units apply first.
    */
-  add(duration: DurationLike): DateTime {
+  add(duration: DateTimeShift): DateTime {
     const {
       years = 0,
+      quarters = 0,
       months = 0,
       weeks = 0,
       days = 0,
@@ -463,6 +469,7 @@ export default class DateTime {
 
     for (const [name, value] of Object.entries({
       years,
+      quarters,
       months,
       weeks,
       days,
@@ -474,9 +481,10 @@ export default class DateTime {
 
     let epochMs = this.ms;
 
-    if (years || months || weeks || days) {
+    if (years || quarters || months || weeks || days) {
       const civil = this.fields;
-      const total = civil.year * 12 + (civil.month - 1) + years * 12 + months;
+      const total =
+        (civil.year + years) * 12 + (civil.month - 1) + quarters * 3 + months;
 
       let year = Math.floor(total / 12);
       let month = total - year * 12 + 1;
@@ -517,14 +525,14 @@ export default class DateTime {
   }
 
   /** Subtracts a duration. Equivalent to `add` with every value negated. */
-  subtract(duration: DurationLike): DateTime {
-    const negated: DurationLike = {};
+  subtract(duration: DateTimeShift): DateTime {
+    const negated: DateTimeShift = {};
 
     // Read the known units rather than whatever own keys the argument happens
     // to carry: a `Duration` is accepted here too, and reading its keys off the
     // instance would silently negate nothing the moment any of them moved to
     // the prototype.
-    for (const key of DURATION_KEYS) {
+    for (const key of SHIFT_KEYS) {
       const value = duration[key];
 
       if (value !== undefined) {
@@ -567,8 +575,8 @@ export default class DateTime {
    * Truncates to the start of a unit. Weeks start on Monday unless
    * `weekStartsOn` says otherwise.
    */
-  startOf(unit: DateTimeUnit, options: WeekOptions = {}): DateTime {
-    assertUnit(unit);
+  startOf(unit: DateTimePeriod, options: WeekOptions = {}): DateTime {
+    assertPeriod(unit);
 
     const { weekStartsOn = 1 } = options;
 
@@ -612,6 +620,10 @@ export default class DateTime {
         fields.month = 1;
         fields.day = 1;
         break;
+      case 'quarter':
+        fields.month = (this.quarter - 1) * 3 + 1;
+        fields.day = 1;
+        break;
       case 'month':
         fields.day = 1;
         break;
@@ -640,14 +652,14 @@ export default class DateTime {
    * The last representable millisecond of a unit, so `endOf('day')` is
    * `23:59:59.999` rather than the following midnight.
    */
-  endOf(unit: DateTimeUnit, options: WeekOptions = {}): DateTime {
-    assertUnit(unit);
+  endOf(unit: DateTimePeriod, options: WeekOptions = {}): DateTime {
+    assertPeriod(unit);
 
     if (unit === 'millisecond') {
       return this;
     }
 
-    const next = this.startOf(unit, options).add({ [PLURAL[unit]]: 1 });
+    const next = this.startOf(unit, options).add(shiftOf(unit, 1));
 
     return new DateTime(next.ms - 1, { timeZone: this.zone });
   }
@@ -655,13 +667,13 @@ export default class DateTime {
   /**
    * The signed difference `this − other`, expressed in `unit`.
    *
-   * Calendar units (`year`, `month`, `week`, `day`) count whole units,
+   * Calendar units (`year`, `quarter`, `month`, `week`, `day`) count whole units,
    * truncated toward zero and aware of month lengths and DST: 31 January to 31
    * March is exactly 2 months. Exact units (`hour` and below) return elapsed
    * real time and may be fractional.
    */
-  diff(other: DateTime, unit: DateTimeUnit): number {
-    assertUnit(unit);
+  diff(other: DateTime, unit: DateTimePeriod): number {
+    assertPeriod(unit);
 
     if (!(other instanceof DateTime)) {
       throw new TypeError('The other value must be a DateTime.');
@@ -676,13 +688,13 @@ export default class DateTime {
     return this.wholeDiff(other, unit);
   }
 
-  private wholeDiff(other: DateTime, unit: DateTimeUnit): number {
+  private wholeDiff(other: DateTime, unit: DateTimePeriod): number {
     if (this.ms === other.ms) {
       return 0;
     }
 
     const sign = this.ms > other.ms ? 1 : -1;
-    const reach = (count: number) => other.add({ [PLURAL[unit]]: count }).ms;
+    const reach = (count: number) => other.add(shiftOf(unit, count)).ms;
 
     let n = this.estimate(other, unit);
 
@@ -703,7 +715,7 @@ export default class DateTime {
     return n;
   }
 
-  private estimate(other: DateTime, unit: DateTimeUnit): number {
+  private estimate(other: DateTime, unit: DateTimePeriod): number {
     const a = this.fields;
     const b = other.fields;
 
@@ -711,8 +723,14 @@ export default class DateTime {
       return a.year - b.year;
     }
 
+    const months = (a.year - b.year) * 12 + (a.month - b.month);
+
     if (unit === 'month') {
-      return (a.year - b.year) * 12 + (a.month - b.month);
+      return months;
+    }
+
+    if (unit === 'quarter') {
+      return Math.trunc(months / 3);
     }
 
     const days = Math.round(
@@ -776,6 +794,7 @@ export default class DateTime {
    * | `EEEE` `EEE` | weekday | `ss` `s` | second |
    * | `DDD` | day of year | `SSS` | millisecond |
    * | `ww` | ISO week | `a` | AM/PM |
+   * | `Q` | quarter, 1–4 | | |
    * | `zzz` | zone id | `ZZ` `Z` | offset |
    *
    * Only month and weekday names depend on `locale`; everything else is

@@ -65,7 +65,7 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 
 | Member | Description | | Member | Description |
 | --- | --- | --- | --- | --- |
-| `year` `month` `day` | 1-based month and day | | `dayOfWeek` | 1 = Monday … 7 = Sunday |
+| `year` `quarter` `month` `day` | 1-based quarter, month and day | | `dayOfWeek` | 1 = Monday … 7 = Sunday |
 | `hour` `minute` `second` | wall clock | | `dayOfYear` | 1–366 |
 | `millisecond` | 0–999 | | `weekOfYear` `weekYear` | ISO-8601 week numbering |
 | `timeZone` | IANA id | | `daysInMonth` `daysInYear` | calendar lengths |
@@ -93,12 +93,12 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | `toDate()`               | `Date`     | The same instant as a `Date`.                         |
 | `toTemporal()`           | `Temporal.ZonedDateTime` | Requires Temporal.                      |
 
-Units are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` and
+Units are `'year'`, `'quarter'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` and
 `'millisecond'`.
 
 ## Arithmetic
 
-**Calendar units** (`years`, `months`, `weeks`, `days`) move the wall clock. **Exact
+**Calendar units** (`years`, `quarters`, `months`, `weeks`, `days`) move the wall clock. **Exact
 units** (`hours` and below) move the instant. Across a DST boundary the two differ:
 
 ```ts
@@ -114,7 +114,7 @@ Month arithmetic clamps rather than rolling over:
 new DateTime('2026-01-31').add({ months: 1 }).format('yyyy-MM-dd'); //=> '2026-02-28'
 ```
 
-`diff` counts **whole** units for `year`, `month`, `week` and `day`, truncated toward
+`diff` counts **whole** units for `year`, `quarter`, `month`, `week` and `day`, truncated toward
 zero, and returns fractional elapsed time for `hour` and below.
 
 ## Stepping through dates
@@ -165,6 +165,7 @@ instant. `'reject'` throws in both cases.
 | `EEEE` `EEE` | `Wednesday` `Wed` | | `ss` `s` | second |
 | `DDD` | day of year | | `SSS` | millisecond |
 | `ww` | ISO week | | `a` | `AM` / `PM` |
+| `Q` | quarter, 1–4 | | | |
 | `zzz` | `Asia/Kolkata` | | `ZZ` `Z` | `+05:30` `+0530` |
 
 Text in single quotes is literal. Only month and weekday names depend on `locale`;

@@ -25,7 +25,7 @@ Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `In
 
 ### Getters
 
-`year`, `month`, `day`, `hour`, `minute`, `second`, `millisecond`, `dayOfWeek`, `dayOfYear`, `weekOfYear`, `weekYear`, `daysInMonth`, `daysInYear`, `inLeapYear`, `timeZone`, `offset`, `offsetMs`, `epochMs`.
+`year`, `quarter`, `month`, `day`, `hour`, `minute`, `second`, `millisecond`, `dayOfWeek`, `dayOfYear`, `weekOfYear`, `weekYear`, `daysInMonth`, `daysInYear`, `inLeapYear`, `timeZone`, `offset`, `offsetMs`, `epochMs`.
 
 ### Methods
 
@@ -38,7 +38,7 @@ Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `In
 - `format(pattern, locale?)`, `toLocaleString(locale?, options?)`.
 - `toISOString()`, `toJSON()`, `toString()`, `toDate()`, `valueOf()`, `toTemporal()`.
 
-Units are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` and `'millisecond'`.
+Units are `'year'`, `'quarter'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` and `'millisecond'`.
 
 ## Example
 
@@ -52,13 +52,13 @@ dt.withTimeZone('Asia/Kolkata').format('yyyy-MM-dd HH:mm'); //=> '2026-03-08 12:
 dt.startOf('month').toISOString(); //=> '2026-03-01T00:00:00.000-05:00[America/New_York]'
 ```
 
-Calendar units (`years`, `months`, `weeks`, `days`) move the wall clock, so adding a day across a DST boundary keeps the local time and may advance 23 or 25 real hours. Exact units (`hours` and below) move the instant. Month arithmetic clamps:
+Calendar units (`years`, `quarters`, `months`, `weeks`, `days`) move the wall clock, so adding a day across a DST boundary keeps the local time and may advance 23 or 25 real hours. Exact units (`hours` and below) move the instant. Month arithmetic clamps:
 
 ```js
 new DateTime('2026-01-31').add({ months: 1 }).format('yyyy-MM-dd'); //=> '2026-02-28'
 ```
 
-`diff` counts whole units for `year`, `month`, `week` and `day`, truncated toward zero, and returns fractional elapsed time for `hour` and below.
+`diff` counts whole units for `year`, `quarter`, `month`, `week` and `day`, truncated toward zero, and returns fractional elapsed time for `hour` and below.
 
 ### DST disambiguation
 
@@ -89,6 +89,7 @@ For an overlap — a wall time that happens twice — `'compatible'` takes the e
 | `EEEE` `EEE`          | `Wednesday` `Wed`     | `ss` `s` | second           |
 | `DDD`                 | day of year           | `SSS`    | millisecond      |
 | `ww`                  | ISO week              | `a`      | `AM` / `PM`      |
+| `Q`                   | quarter, 1–4          |          |                  |
 | `zzz`                 | `Asia/Kolkata`        | `ZZ` `Z` | `+05:30` `+0530` |
 
 Text in single quotes is literal. Only month and weekday names depend on `locale`; everything else is locale-independent, so a pattern produces the same bytes on every runtime.

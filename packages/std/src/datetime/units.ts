@@ -1,4 +1,9 @@
-import type { DateTimeUnit, DurationLike } from './types';
+import type {
+  DateTimePeriod,
+  DateTimeShift,
+  DateTimeUnit,
+  DurationLike,
+} from './types';
 
 /** Milliseconds in each exact unit. Calendar units are absent by design: they
  * have no fixed length, so anything indexing this must fall back to calendar
@@ -32,6 +37,19 @@ export const DURATION_KEYS = UNITS.map(
   (unit) => PLURAL[unit],
 ) as (keyof DurationLike)[];
 
+/** The keys `DateTime.add` reads. `Duration` has no quarters, so they are extra. */
+export const SHIFT_KEYS = [
+  'quarters',
+  ...DURATION_KEYS,
+] as (keyof DateTimeShift)[];
+
+/** The shift that moves by `count` of a period. */
+export function shiftOf(period: DateTimePeriod, count: number): DateTimeShift {
+  return period === 'quarter'
+    ? { quarters: count }
+    : { [PLURAL[period]]: count };
+}
+
 /** Whether a unit has a fixed length, and so needs no reference point. */
 export function isExact(unit: DateTimeUnit): boolean {
   return MS[unit] !== undefined;
@@ -42,5 +60,11 @@ export function assertUnit(unit: DateTimeUnit): void {
     throw new RangeError(
       `The unit must be one of ${UNITS.join(', ')}. Received: ${unit}`,
     );
+  }
+}
+
+export function assertPeriod(period: DateTimePeriod): void {
+  if (period !== 'quarter') {
+    assertUnit(period);
   }
 }

@@ -14,7 +14,7 @@ import type { CivilFields } from './types';
 // Longest token first within each letter group, so `MMMM` is never matched as
 // `MM` followed by `MM`.
 const TOKENS =
-  /'([^']*)'|yyyy|yy|MMMM|MMM|MM|M|dd|d|EEEE|EEE|DDD|ww|HH|H|hh|h|mm|m|ss|s|SSS|a|ZZ|Z|zzz/g;
+  /'([^']*)'|yyyy|yy|MMMM|MMM|MM|M|dd|d|EEEE|EEE|DDD|ww|Q|HH|H|hh|h|mm|m|ss|s|SSS|a|ZZ|Z|zzz/g;
 
 const NAME_FORMATTERS = new LruCache<string, Intl.DateTimeFormat>(100);
 
@@ -104,6 +104,8 @@ export default function formatTokens(
         return String(dayOfYear(civil.year, civil.month, civil.day));
       case 'ww':
         return pad(isoWeek(civil.year, civil.month, civil.day).week, 2);
+      case 'Q':
+        return String(Math.ceil(civil.month / 3));
       case 'HH':
         return pad(civil.hour, 2);
       case 'H':
