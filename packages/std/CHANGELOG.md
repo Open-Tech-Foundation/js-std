@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Moved the website to `@opentf/std` 0.21.0.
 - Documented that `wordWrap` with `hard`, `stringWidth` and `stringReverse` are slow on very long strings on Node.js 20, which is no longer maintained.
 
 ### Fixed

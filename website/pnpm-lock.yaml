@@ -27,8 +27,8 @@ importers:
         specifier: ^0.41.0
         version: 0.41.0(@opentf/afw@0.42.0)
       '@opentf/std':
-        specifier: https://registry.npmjs.org/@opentf/std/-/std-0.20.0.tgz
-        version: 0.20.0
+        specifier: https://registry.npmjs.org/@opentf/std/-/std-0.21.0.tgz
+        version: 0.21.0
       codemirror:
         specifier: ^6.0.2
         version: 6.0.2
@@ -499,8 +499,8 @@ packages:
   '@opentf/serialize@0.1.0':
     resolution: {integrity: sha512-kRyYKuQHahHpVMfX1QtxohJuEd/iUkp9VYYUT3w/Oo64K+ONmvx3JB/nFJALHwfDsWKfmDIBMHBUULBWdltaog==}
 
-  '@opentf/std@0.20.0':
-    resolution: {integrity: sha512-CUgFmVWsZzIHZAl6cAkZ4YTCXZl2KgJ5IGoo5ArT6LRCnHT22YQoiwR5gM7CcnGprkZDDpJRpeBnh8XFRd/uHw==}
+  '@opentf/std@0.21.0':
+    resolution: {integrity: sha512-HA+Y2j+k5Efqjmi+OTcZSCFNdXr8W1QdhGbfRGI5GNVciNRZqXCXE8A/dF4uF4568qkwCtEYaZM4lK/4jrMh6w==}
     engines: {node: '>=20.0.0'}
 
   '@opentf/syntax-highlighter@0.5.0':
@@ -974,7 +974,7 @@ snapshots:
 
   '@opentf/serialize@0.1.0': {}
 
-  '@opentf/std@0.20.0': {}
+  '@opentf/std@0.21.0': {}
 
   '@opentf/syntax-highlighter@0.5.0': {}
 

@@ -19,7 +19,7 @@
     "@codemirror/view": "^6.43.11",
     "@opentf/afw": "^0.42.0",
     "@opentf/afw-docs": "^0.41.0",
-    "@opentf/std": "https://registry.npmjs.org/@opentf/std/-/std-0.20.0.tgz",
+    "@opentf/std": "https://registry.npmjs.org/@opentf/std/-/std-0.21.0.tgz",
     "codemirror": "^6.0.2",
     "tailwindcss": "^4.3.3"
   },
