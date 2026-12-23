@@ -97,6 +97,7 @@ import type {
   TryStringifyJSONOptions,
   TtlCacheSetOptions,
   TypedArray,
+  WeekOptions,
   WordWrapOptions,
 } from '../../src';
 import {
@@ -591,6 +592,8 @@ const naturalOpts: NaturalCompareOptions = { locale: 'sv' };
 accepts<-1 | 0 | 1>(naturalCompare('a', 'b', naturalOpts));
 const crcOpts: Crc32Options = { previous: 1 };
 accepts<number>(crc32('a', crcOpts));
+const weekOpts: WeekOptions = { weekStartsOn: 7 };
+accepts<DateTime>(DateTime.now().startOf('week', weekOpts));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

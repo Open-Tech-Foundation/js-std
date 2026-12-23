@@ -20,6 +20,7 @@ import type {
   DateTimeRangeOptions,
   DateTimeUnit,
   DurationLike,
+  WeekOptions,
 } from './types';
 import { DURATION_KEYS, MS, PLURAL, assertUnit } from './units';
 
@@ -562,9 +563,24 @@ export default class DateTime {
     return new DateTime(this.ms, { timeZone });
   }
 
-  /** Truncates to the start of a unit. Weeks start on Monday. */
-  startOf(unit: DateTimeUnit): DateTime {
+  /**
+   * Truncates to the start of a unit. Weeks start on Monday unless
+   * `weekStartsOn` says otherwise.
+   */
+  startOf(unit: DateTimeUnit, options: WeekOptions = {}): DateTime {
     assertUnit(unit);
+
+    const { weekStartsOn = 1 } = options;
+
+    if (
+      !Number.isInteger(weekStartsOn) ||
+      weekStartsOn < 1 ||
+      weekStartsOn > 7
+    ) {
+      throw new RangeError(
+        `The weekStartsOn option must be an integer from 1 (Monday) to 7 (Sunday). Received: ${weekStartsOn}`,
+      );
+    }
 
     const civil = this.fields;
     const fields: Required<DateTimeFields> = {
@@ -602,7 +618,7 @@ export default class DateTime {
       case 'week': {
         const start =
           utcFromParts(civil.year, civil.month, civil.day) -
-          (civil.dayOfWeek - 1) * 86_400_000;
+          ((civil.dayOfWeek - weekStartsOn + 7) % 7) * 86_400_000;
         const date = new Date(start);
 
         fields.year = date.getUTCFullYear();
@@ -624,14 +640,14 @@ export default class DateTime {
    * The last representable millisecond of a unit, so `endOf('day')` is
    * `23:59:59.999` rather than the following midnight.
    */
-  endOf(unit: DateTimeUnit): DateTime {
+  endOf(unit: DateTimeUnit, options: WeekOptions = {}): DateTime {
     assertUnit(unit);
 
     if (unit === 'millisecond') {
       return this;
     }
 
-    const next = this.startOf(unit).add({ [PLURAL[unit]]: 1 });
+    const next = this.startOf(unit, options).add({ [PLURAL[unit]]: 1 });
 
     return new DateTime(next.ms - 1, { timeZone: this.zone });
   }

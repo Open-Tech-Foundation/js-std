@@ -9,6 +9,7 @@
 - Added `Deque`, a queue with constant-time adds and removes at both ends.
 - Added `diffObject`, which lists what was added, removed or changed between two values, with paths that `get`, `set` and `unset` accept.
 - Added `DateTime.range`, which steps lazily between two dates by any duration.
+- `DateTime`'s `startOf` and `endOf` take `weekStartsOn`, so a week can start on Sunday (`7`) or any other day. The default is still Monday.
 - Added `naturalCompare`, which orders `file2` before `file10`.
 - Added `parseBytes`, the reverse of `formatBytes`.
 - Added `combinationsIter`, which lazily yields every way to choose some of the items.

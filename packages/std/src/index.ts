@@ -267,6 +267,7 @@ export type {
   DurationRoundOptions,
   RelativeToOptions,
   RoundingMode,
+  WeekOptions,
 } from './datetime/types';
 
 // Functional

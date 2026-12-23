@@ -80,8 +80,8 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | `subtract(duration)`     | `DateTime` | As `add`, with every value negated.                   |
 | `with(fields)`           | `DateTime` | Replaces wall-clock fields, keeping the zone.         |
 | `withTimeZone(tz)`       | `DateTime` | Keeps the instant, moves the clock.                   |
-| `startOf(unit)`          | `DateTime` | Truncates. Weeks start on Monday.                     |
-| `endOf(unit)`            | `DateTime` | The last millisecond of the unit.                     |
+| `startOf(unit, options?)` | `DateTime` | Truncates. Weeks start on Monday; set `weekStartsOn: 7` for Sunday. |
+| `endOf(unit, options?)`  | `DateTime` | The last millisecond of the unit.                     |
 | `diff(other, unit)`      | `number`   | Signed `this − other`.                                |
 | `compare(other)`         | `-1 \| 0 \| 1` | Orders by instant, ignoring zone.                 |
 | `equals(other)`          | `boolean`  | Same instant **and** zone.                            |

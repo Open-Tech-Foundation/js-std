@@ -62,6 +62,12 @@ export interface RelativeToOptions {
   relativeTo?: DateTime;
 }
 
+/** Which day a week begins on. */
+export interface WeekOptions {
+  /** 1 = Monday … 7 = Sunday, as in `dayOfWeek`. Defaults to `1`. */
+  weekStartsOn?: number;
+}
+
 /** Options for `DateTime.range`. */
 export interface DateTimeRangeOptions {
   /** How far apart the values are. Defaults to one day. Negative to go back. */
