@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Upgraded the website to AFW 0.42 (`@opentf/afw-docs` 0.41, `@opentf/afw-cli` 1.41, `@opentf/esdev-plugin-afw` 0.13). Static rendering is now set in `app/_config.js`, `afwDocsPlugin` replaces the separate docs plugins, and docs pages are about five times smaller because the sidebar tree is no longer embedded in each one.
 - Moved `packages/std/esdev.json` to the key names `esdev` 0.29+ requires (`outDir`, `dtsBundle`) and dropped the removed `dev.serve`, which made `esdev` refuse to run. `tsr dev` now runs the tests in watch mode, since a library has nothing for `esdev start` to serve.
 - Added a `SECURITY.md` with the private reporting address, linked from `CONTRIBUTING.md`, and replaced the security page's outdated `0.18.x` supported-versions table with one that follows the latest minor release.
 - `color()` and the helpers built on it now throw `Invalid Color` for strings with a missing number, such as `oklch(  )` or `rgb(1, 2, 3, )`. These previously parsed, producing `NaN` channels or alpha.

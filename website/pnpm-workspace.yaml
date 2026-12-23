@@ -12,8 +12,9 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAgeExclude:
-  - '@opentf/afw@0.33.0'
-  - '@opentf/afw-cli@1.32.0'
-  - '@opentf/afw-compiler@0.21.0'
-  - '@opentf/afw-docs@0.31.0'
-  - '@opentf/esdev-plugin-afw@0.5.0'
+  - '@opentf/afw@0.42.0'
+  - '@opentf/afw-cli@1.41.0'
+  - '@opentf/afw-compiler@0.29.0'
+  - '@opentf/afw-docs@0.41.0'
+  - '@opentf/esdev-plugin-afw@0.13.0'
+  - '@opentf/afw-build@0.9.0'
