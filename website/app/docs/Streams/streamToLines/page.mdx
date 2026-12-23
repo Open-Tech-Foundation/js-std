@@ -22,6 +22,7 @@ export const metadata = {
 import { streamToLines } from '@opentf/std';
 streamToLines(
   stream: ReadableStream<Uint8Array | string>,
+  options?: { maxLineLength?: number },
 ): AsyncGenerator<string>;
 ```
 
@@ -30,6 +31,7 @@ streamToLines(
 | Name   | Type                                    | Description        |
 | ------ | --------------------------------------- | ------------------ |
 | stream | `ReadableStream<Uint8Array \| string>`  | The stream to read. |
+| options.maxLineLength | `number` | The longest line to accept, in characters, excluding its terminator. Unlimited by default. |
 
 ## Returns
 
@@ -61,6 +63,14 @@ Stopping early:
 ```ts
 for await (const line of streamToLines(logStream)) {
   if (line.includes('ERROR')) break; // the rest is never read
+}
+```
+
+Set `maxLineLength` whenever the source is untrusted. Past the limit the stream is cancelled and a `RangeError` is thrown:
+
+```ts
+for await (const line of streamToLines(request.body, { maxLineLength: 10_000 })) {
+  // ...
 }
 ```
 

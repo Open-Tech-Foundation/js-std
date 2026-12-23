@@ -15,7 +15,7 @@ Works on a stream of any chunk type, so it is the general form of [streamToText]
 
 ```ts
 import { streamToArray } from '@opentf/std';
-streamToArray<T>(stream: ReadableStream<T>): Promise<T[]>;
+streamToArray<T>(stream: ReadableStream<T>, options?: { maxItems?: number }): Promise<T[]>;
 ```
 
 ## Parameters
@@ -23,6 +23,7 @@ streamToArray<T>(stream: ReadableStream<T>): Promise<T[]>;
 | Name   | Type                  | Description          |
 | ------ | --------------------- | -------------------- |
 | stream | `ReadableStream<T>`   | The stream to drain. |
+| options.maxItems | `number` | The most chunks to read. Unlimited by default. |
 
 ## Returns
 
@@ -33,6 +34,12 @@ A promise for the chunks, in order.
 ```ts
 await streamToArray(stream) //=> ['a', 'b', 'c']
 await streamToArray(objectStream) //=> [{ a: 1 }, { b: 2 }]
+```
+
+Set `maxItems` whenever the source is untrusted. Past the limit the stream is cancelled and a `RangeError` is thrown:
+
+```ts
+await streamToArray(stream, { maxItems: 1000 });
 ```
 
 ## Related

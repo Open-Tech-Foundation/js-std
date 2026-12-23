@@ -77,7 +77,11 @@ import type {
   SemverSatisfiesOptions,
   SleepOptions,
   SortCB,
+  StreamToArrayOptions,
+  StreamToBytesOptions,
   StreamToIterOptions,
+  StreamToLinesOptions,
+  StreamToTextOptions,
   StringReplaceOptions,
   StringReplacer,
   StringSpliceOptions,
@@ -562,3 +566,9 @@ accepts<boolean>(isJSONValue({ a: 1 }));
 accepts<Record<string, unknown> | undefined>(
   tryParseJSON('{"a":1}', undefined, jsonParseOpts),
 );
+// --- Collections, limits and combinatorics ----------------------------------
+
+accepts<StreamToTextOptions>({ maxBytes: 1 });
+accepts<StreamToBytesOptions>({ maxBytes: 1 });
+accepts<StreamToArrayOptions>({ maxItems: 1 });
+accepts<StreamToLinesOptions>({ maxLineLength: 1 });

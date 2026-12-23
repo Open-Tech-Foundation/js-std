@@ -385,9 +385,13 @@ export { default as semverMinSatisfying } from './semver/semverMinSatisfying';
 
 // Streams
 export { default as streamToText } from './streams/streamToText';
+export type { StreamToTextOptions } from './streams/streamToText';
 export { default as streamToBytes } from './streams/streamToBytes';
+export type { StreamToBytesOptions } from './streams/streamToBytes';
 export { default as streamToArray } from './streams/streamToArray';
+export type { StreamToArrayOptions } from './streams/streamToArray';
 export { default as streamToLines } from './streams/streamToLines';
+export type { StreamToLinesOptions } from './streams/streamToLines';
 export { default as streamToIter } from './streams/streamToIter';
 export type { StreamToIterOptions } from './streams/streamToIter';
 export { default as iterToStream } from './streams/iterToStream';

@@ -11,10 +11,15 @@ empty line, but a blank line in the middle is preserved.
 ## Parameters
 
 - **stream** `ReadableStream<Uint8Array | string>` — The stream to read.
+- **options.maxLineLength** `number` — The longest line to accept, in characters, excluding its terminator. Unlimited by default.
 
 ## Returns
 
 `AsyncGenerator<string>` — The lines, in order.
+
+## Throws
+
+- `RangeError` — If the stream passes `maxLineLength`; the stream is cancelled.
 
 ## Example
 

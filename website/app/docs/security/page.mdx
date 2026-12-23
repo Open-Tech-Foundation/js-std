@@ -89,6 +89,8 @@ Anything an untrusted caller can size is bounded, so a small input cannot become
 
 That covers [range](/docs/Array/range), [randomString](/docs/Crypto/randomString), [retryRun](/docs/Flow/retryRun), [memoizeRun](/docs/Flow/memoizeRun) and the Base58 codec.
 
+The stream collectors read everything they are given by default. Pass `maxBytes`, `maxItems` or `maxLineLength` when the source is untrusted, as in [streamToText](/docs/Streams/streamToText).
+
 <Callout type="info" emoji="⏱️">
   Each limit is far above real use and exists to turn an unbounded loop, or a cache that
   never stops growing, into a clear error at the call.

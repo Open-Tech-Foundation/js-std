@@ -20,7 +20,7 @@ export const metadata = {
 
 ```ts
 import { streamToText } from '@opentf/std';
-streamToText(stream: ReadableStream<Uint8Array | string>): Promise<string>;
+streamToText(stream: ReadableStream<Uint8Array | string>, options?: { maxBytes?: number }): Promise<string>;
 ```
 
 ## Parameters
@@ -28,6 +28,7 @@ streamToText(stream: ReadableStream<Uint8Array | string>): Promise<string>;
 | Name   | Type                                     | Description         |
 | ------ | ---------------------------------------- | ------------------- |
 | stream | `ReadableStream<Uint8Array \| string>`   | The stream to drain. |
+| options.maxBytes | `number` | The most bytes to read, counting text chunks as UTF-8. Unlimited by default. |
 
 ## Returns
 
@@ -45,6 +46,12 @@ Chunk boundaries do not corrupt characters:
 const bytes = stringToBytes('héllo 🌍');
 // Split mid-character — still decodes correctly.
 await streamToText(streamOf([bytes.slice(0, 3), bytes.slice(3)])) //=> 'héllo 🌍'
+```
+
+Set `maxBytes` whenever the source is untrusted. Past the limit the stream is cancelled and a `RangeError` is thrown:
+
+```ts
+await streamToText(request.body, { maxBytes: 1_000_000 });
 ```
 
 ## Related
