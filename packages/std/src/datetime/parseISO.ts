@@ -1,3 +1,4 @@
+import { daysInMonth } from './civil';
 import type { DateTimeFields } from './types';
 
 /**
@@ -75,18 +76,22 @@ export default function parseISO(input: string): ParsedISO {
 }
 
 function assertRange(fields: Required<DateTimeFields>, input: string): void {
-  const { month, day, hour, minute, second } = fields;
+  const { year, month, day, hour, minute, second, millisecond } = fields;
 
   if (month < 1 || month > 12) {
     throw new RangeError(`Month out of range in: ${input}`);
   }
 
-  if (day < 1 || day > 31) {
+  if (day < 1 || day > daysInMonth(year, month)) {
     throw new RangeError(`Day out of range in: ${input}`);
   }
 
   // 24:00 is a valid ISO end-of-day marker; the caller normalises it.
   if (hour > 24 || minute > 59 || second > 59) {
+    throw new RangeError(`Time out of range in: ${input}`);
+  }
+
+  if (hour === 24 && (minute || second || millisecond)) {
     throw new RangeError(`Time out of range in: ${input}`);
   }
 }

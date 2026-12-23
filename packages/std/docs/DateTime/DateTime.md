@@ -13,7 +13,7 @@ Months and days are 1-based and `dayOfWeek` runs 1 (Monday) to 7 (Sunday), follo
 - **input** — An ISO-8601 string, epoch milliseconds, a `Date`, another `DateTime`, or a wall-clock fields object. Omit it for the current time.
 - **options** — `timeZone` (IANA id, default `'UTC'`) and `disambiguation` (`'compatible'` | `'earlier'` | `'later'` | `'reject'`, default `'compatible'`).
 
-Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `Invalid Date`, because `Date.parse` is implementation-defined outside the ISO subset and disagrees across runtimes.
+Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `Invalid Date`, because `Date.parse` is implementation-defined outside the ISO subset and disagrees across runtimes. A day its month does not have, such as `2026-02-31`, is an error too.
 
 ### Statics
 
