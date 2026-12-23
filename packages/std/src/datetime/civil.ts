@@ -141,10 +141,17 @@ function formatterFor(timeZone: string): Intl.DateTimeFormat {
  * every target runtime shares.
  *
  * @throws {RangeError} When the zone is not recognised.
+ * @throws {Error} On a runtime without `Intl.DateTimeFormat`.
  */
 export function assertTimeZone(timeZone: string): void {
   if (typeof timeZone !== 'string') {
     throw new TypeError('The timeZone must be a string.');
+  }
+
+  if (typeof globalThis.Intl?.DateTimeFormat !== 'function') {
+    throw new Error(
+      'DateTime needs Intl.DateTimeFormat, which this environment does not support.',
+    );
   }
 
   try {

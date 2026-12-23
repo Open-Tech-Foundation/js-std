@@ -5,6 +5,7 @@
 ### Fixed
 
 - Fixed `formatList` throwing, instead of falling back to English, on a runtime with no `Intl` at all, such as LLRT 0.10.
+- `DateTime` now says that `Intl.DateTimeFormat` is missing on a runtime without it, instead of `Invalid time zone: UTC`. The docs no longer say `DateTime` works on LLRT, whose release builds dropped `Intl` in 0.10.
 
 ## [0.21.0] - 2026-12-23
 

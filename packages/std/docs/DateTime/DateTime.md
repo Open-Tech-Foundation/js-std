@@ -99,15 +99,15 @@ Text in single quotes is literal. Only month and weekday names depend on `locale
 
 ### Runtime support
 
-The whole API works on every runtime — only the machinery underneath changes.
+The whole API works on every runtime below — only the machinery underneath changes.
 
 | Runtime                                    | Backend  |
 | ------------------------------------------ | -------- |
 | Node.js 26+, Deno, ES-Runtime              | Temporal |
 | Chrome 144+, Edge 144+, Firefox 139+       | Temporal |
 | Node.js 24 / 25 with `--harmony-temporal`  | Temporal |
-| Node.js 22 and earlier, Bun, LLRT, Safari  | `Intl`   |
+| Node.js 22 and earlier, Bun, Safari        | `Intl`   |
 
 `toTemporal` and `DateTime.fromTemporal` are the only members that need Temporal and throw where it is absent; check `DateTime.hasTemporal` first.
 
-On LLRT, `Intl` ignores locales and component options, so month names, weekday names and `toLocaleString` do not work there. Numeric tokens, time zones and all arithmetic are unaffected.
+On LLRT 0.10 and later, the release builds leave out both `Intl` and `Temporal`, so `DateTime` does not work there and throws an error saying so.
