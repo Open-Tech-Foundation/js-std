@@ -11,6 +11,7 @@
 - Upgraded the website to AFW 0.42 (`@opentf/afw-docs` 0.41, `@opentf/afw-cli` 1.41, `@opentf/esdev-plugin-afw` 0.13). Static rendering is now set in `app/_config.js`, `afwDocsPlugin` replaces the separate docs plugins, and docs pages are about five times smaller because the sidebar tree is no longer embedded in each one.
 - Moved `packages/std/esdev.json` to the key names `esdev` 0.29+ requires (`outDir`, `dtsBundle`) and dropped the removed `dev.serve`, which made `esdev` refuse to run. `tsr dev` now runs the tests in watch mode, since a library has nothing for `esdev start` to serve.
 - Added a `SECURITY.md` with the private reporting address, linked from `CONTRIBUTING.md`, and replaced the security page's outdated `0.18.x` supported-versions table with one that follows the latest minor release.
+- `clone` now keeps own `__proto__`, `constructor` and `prototype` keys as ordinary properties, as `structuredClone` does, instead of silently dropping them; `toSet`, `toUnset` and `omit` no longer lose those keys either. The clone's prototype is still never affected, but code that relied on `clone` to strip these keys from untrusted input must now do so itself. The path mutators and the merges refuse them as before.
 - `color()` and the helpers built on it now throw `Invalid Color` for strings with a missing number, such as `oklch(  )` or `rgb(1, 2, 3, )`. These previously parsed, producing `NaN` channels or alpha.
 - Added an "Out of Scope" section to the website homepage stating what `@opentf/std` deliberately does not provide: functional programming abstractions, validation utilities, and runtime-specific helpers.
 - Migrated the website from the retired `@opentf/web*` (`otfw`) toolchain to AFW: `@opentf/afw` / `@opentf/afw-docs` built through `esdev` with `@opentf/esdev-plugin-afw` and `@opentf/afw-cli` (prerender + static search index into `dist/_search/`, replacing pagefind). `website/` is now its own pnpm project (own lockfile, excluded from the root workspace) so esdev loads its plugins from the project root, and `scripts/build-site.sh` builds it for Cloudflare Workers Builds (`bash ../scripts/build-site.sh` + `npx wrangler deploy`).
@@ -30,6 +31,7 @@
 ### Security
 
 - Fixed a regular-expression denial of service (CWE-1333) in `color()` and the helpers that call it: a short `oklch(` string padded with white space could block for seconds (about 1 s at 207 characters, growing with the fourth power of the length). The `rgb()`/`hsl()` patterns had a milder, quadratic form of the same problem. Reported by F1Security Team HLML (@HLMLSAMDO).
+- Fixed `clone` replacing the prototype of a cloned `Error` that had an own enumerable `__proto__` key, and throwing on one with an own `constructor` key.
 - Fixed quadratic backtracking when parsing SemVer ranges containing very long runs of white space.
 
 ## [0.20.0] - 2026-09-30

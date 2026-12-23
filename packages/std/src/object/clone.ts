@@ -19,6 +19,27 @@ interface ArrayBufferConstructor {
   new (byteLength: number, options?: { maxByteLength: number }): ArrayBuffer;
 }
 
+/**
+ * Writes an own property on a clone.
+ *
+ * A clone has to keep every key, so the unsafe ones are defined rather than
+ * skipped: assigning `__proto__` would run the accessor on `Object.prototype`
+ * and replace the clone's prototype, while defining it adds a plain property.
+ */
+function setOwn(target: object, key: PropertyKey, value: unknown): void {
+  if (isUnsafeKey(key)) {
+    Object.defineProperty(target, key, {
+      value,
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
+    return;
+  }
+
+  (target as Record<PropertyKey, unknown>)[key] = value;
+}
+
 function cloneObj<T>(
   obj: T,
   objRefMap: WeakMap<WeakKey, unknown>,
@@ -40,10 +61,7 @@ function cloneObj<T>(
     objRefMap.set(obj, cObj);
 
     for (const [k, v] of Object.entries(obj)) {
-      if (isUnsafeKey(k)) {
-        continue;
-      }
-      cObj[k] = cloneObj(v, objRefMap, depth + 1);
+      setOwn(cObj, k, cloneObj(v, objRefMap, depth + 1));
     }
 
     for (const sym of Object.getOwnPropertySymbols(obj)) {
@@ -99,7 +117,8 @@ function cloneObj<T>(
   }
 
   if (isError(obj)) {
-    const c = new (obj.constructor as any)(obj.message);
+    // Read from the prototype, as the error may carry an own `constructor` key.
+    const c = new (Object.getPrototypeOf(obj).constructor as any)(obj.message);
     objRefMap.set(obj, c);
 
     if (obj.name !== c.name) {
@@ -112,10 +131,10 @@ function cloneObj<T>(
     }
 
     for (const key of Object.keys(obj)) {
-      c[key] = cloneObj(
-        (obj as Record<string, unknown>)[key],
-        objRefMap,
-        depth + 1,
+      setOwn(
+        c,
+        key,
+        cloneObj((obj as Record<string, unknown>)[key], objRefMap, depth + 1),
       );
     }
 
@@ -180,6 +199,9 @@ function cloneObj<T>(
 
 /**
  * It deeply clones the given value
+ *
+ * Own `__proto__`, `constructor` and `prototype` keys are kept as ordinary
+ * properties and never change the prototype of the clone.
  *
  * @example
  * const obj1 = {a: 1, b: ['x']}

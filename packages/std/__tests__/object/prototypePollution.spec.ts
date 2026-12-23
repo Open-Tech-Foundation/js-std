@@ -12,6 +12,7 @@ import {
 } from 'runtime:test';
 
 import {
+  clone,
   countBy,
   flattenObject,
   groupBy,
@@ -21,6 +22,7 @@ import {
   mapValues,
   merge,
   mergeAll,
+  omit,
   omitBy,
   pick,
   pickBy,
@@ -224,5 +226,72 @@ describe('Object > prototype pollution', () => {
 
     expect(Object.getPrototypeOf(pickBy(input, () => true))).toBe(null);
     expect(Object.getPrototypeOf(shallowMerge(input, { b: 2 }))).toBe(null);
+  });
+
+  describe('clone keeps unsafe keys as plain data', () => {
+    const own = (obj: unknown, key: string) =>
+      Object.getOwnPropertyDescriptor(obj as object, key)?.value;
+
+    test.each([...UNSAFE])('own %s key, at any depth', (key) => {
+      const input = JSON.parse(`{"n":[{"safe":1,"${key}":{"isAdmin":true}}]}`);
+      const source = input.n[0];
+      const out = clone(input).n[0];
+
+      expect(Object.keys(out)).toEqual(['safe', key]);
+      expect(own(out, key)).toEqual({ isAdmin: true });
+      expect(own(out, key)).not.toBe(own(source, key));
+      expect(JSON.stringify(out)).toBe(JSON.stringify(source));
+      expectClean(out);
+    });
+
+    test('null-prototype objects', () => {
+      const input = Object.create(null) as Record<string, unknown>;
+      input.__proto__ = { isAdmin: true };
+      const out = clone(input);
+
+      expect(Object.getPrototypeOf(out)).toBe(null);
+      expect(Object.keys(out)).toEqual(['__proto__']);
+    });
+
+    test('a cycle through an own __proto__ key', () => {
+      const input = hostile();
+      (own(input, '__proto__') as Record<string, unknown>).back = input;
+      const out = clone(input);
+
+      expect(
+        (own(out, '__proto__') as Record<string, unknown>).back === out,
+      ).toBe(true);
+      expectClean(out);
+    });
+
+    test.each([...UNSAFE])('own %s key on an Error', (key) => {
+      const input = new TypeError('boom');
+      Object.defineProperty(input, key, {
+        value: { isAdmin: true },
+        enumerable: true,
+      });
+      const out = clone(input);
+
+      expect(Object.getPrototypeOf(out)).toBe(TypeError.prototype);
+      expect(out.message).toBe('boom');
+      expect((out as unknown as Record<string, unknown>).isAdmin).toBe(
+        undefined,
+      );
+      expect(own(out, key)).toEqual({ isAdmin: true });
+    });
+
+    test.each([...UNSAFE])('toSet, toUnset and omit leave %s alone', (key) => {
+      const input = JSON.parse(`{"a":1,"b":2,"${key}":{"isAdmin":true}}`);
+
+      for (const out of [
+        toSet(input, 'a', { value: 3 }),
+        toUnset(input, 'a'),
+        omit(input, 'a'),
+      ]) {
+        expect(own(out, key)).toEqual({ isAdmin: true });
+        expectClean(out);
+      }
+      expect(Object.keys(omit(input, [key]))).toEqual(['a', 'b']);
+    });
   });
 });

@@ -37,6 +37,10 @@ export const metadata = {
   Supported `Error` values preserve `name`, `message`, `stack`, `cause`, and custom own enumerable properties. Nested supported `cause` values are cloned deeply.
 </Callout>
 
+<Callout type="info">
+  Own `__proto__`, `constructor` and `prototype` keys are copied as ordinary properties and never change the clone's prototype. `clone` does not sanitize untrusted input: take care when copying its keys onto another object.
+</Callout>
+
 ## Syntax
 
 ```ts
