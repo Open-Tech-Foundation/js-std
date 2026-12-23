@@ -239,7 +239,7 @@ instances survive `JSON.stringify`.
 |                       | `@opentf/std`   | date-fns v4          | Luxon        | Day.js           | Moment          | js-joda            |
 | --------------------- | --------------- | -------------------- | ------------ | ---------------- | --------------- | ------------------ |
 | Paradigm              | immutable class | functions on `Date`  | immutable class | immutable wrapper | **mutable**  | immutable class    |
-| Size, min + gzip      | **4.6 KB**      | ~1–15 KB, per import | ~20 KB       | 2 KB + plugins   | ~20 KB + locales | ~40 KB          |
+| Size, min + gzip      | **6.9 KB**      | ~1–15 KB, per import | ~20 KB       | 2 KB + plugins   | ~20 KB + locales | ~40 KB          |
 | Tree-shakeable        | <CrossIcon size={16} /> one class    | <CheckIcon size={16} /> **best in class** | <CrossIcon size={16} />           | via plugins      | <CrossIcon size={16} />              | <CrossIcon size={16} />                 |
 | IANA time zones       | <CheckIcon size={16} /> `Intl`       | <CheckIcon size={16} /> `@date-fns/tz`    | <CheckIcon size={16} /> `Intl`    | <CheckIcon size={16} /> tz plugin     | <CheckIcon size={16} /> moment-timezone | <CheckIcon size={16} /> `@js-joda/timezone` |
 | Bundles a tz database | **no**          | no                   | no           | no               | **yes**         | **yes**            |
@@ -266,11 +266,11 @@ throws instead of handing back an invalid object that propagates silently. And i
 already installed if you use `@opentf/std`.
 
 **Where it does not.** `DateTime` is one class, so it cannot be tree-shaken the way
-date-fns can — importing it costs the full 4.6 KB even if you only format. date-fns also
+date-fns can — importing it costs the full 6.9 KB even if you only format. date-fns also
 ships far more functions, including business-day maths and dozens of `differenceIn*`
 variants. Luxon and date-fns have absorbed a decade of DST and calendar bug reports;
-this is new. And there is no `Duration` or `Interval` type yet, so `diff` returns a plain
-number.
+this is new. And there is no `Interval` type yet, so there is nothing for overlapping or
+merging spans; [Duration](/docs/DateTime/Duration) covers lengths of time.
 
 If bundle size dominates your decision, use date-fns. If you already depend on
 `@opentf/std` and want correct dates without another package, use this.
