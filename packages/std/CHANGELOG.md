@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed `formatList` throwing, instead of falling back to English, on a runtime with no `Intl` at all, such as LLRT 0.10.
+
 ## [0.21.0] - 2026-12-23
 
 ### Added

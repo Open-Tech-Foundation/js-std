@@ -15,7 +15,7 @@ import { formatList } from '../../src';
 
 /** Runs `fn` with `Intl.ListFormat` removed, to exercise the fallback. */
 function withoutListFormat(fn: () => void): void {
-  const intl = Intl as unknown as Record<string, unknown>;
+  const intl = (globalThis.Intl ?? {}) as unknown as Record<string, unknown>;
   const original = intl.ListFormat;
 
   intl.ListFormat = undefined;
@@ -96,6 +96,10 @@ describe('String > formatList', () => {
     });
 
     test('agrees with Intl.ListFormat where the runtime has it', () => {
+      if (typeof globalThis.Intl?.ListFormat !== 'function') {
+        return;
+      }
+
       const inputs = [
         [],
         ['a'],

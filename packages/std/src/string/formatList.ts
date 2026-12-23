@@ -74,7 +74,7 @@ export default function formatList(
 
   // Checked per call rather than once at import, so a polyfill loaded after
   // this module is still picked up — and so the fallback can be exercised.
-  if (typeof Intl.ListFormat === 'function') {
+  if (typeof globalThis.Intl?.ListFormat === 'function') {
     return new Intl.ListFormat(locale, { type, style }).format(items);
   }
 
