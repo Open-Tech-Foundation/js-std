@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "console.log(crc32('123456789')); //=> 3421780262\n\n// In pieces, for data that arrives a chunk at a time.\nconsole.log(crc32('6789', { previous: crc32('12345') })); //=> 3421780262";
 export const metadata = {
   title: "crc32 — Encoding",
   description: "Computes the CRC-32 checksum used by ZIP, gzip and PNG."
@@ -40,3 +42,7 @@ crc32('6789', { previous: crc32('12345') }) //=> 3421780262
 
 - [sha256](/docs/Crypto/sha256)
 - [hmacSHA256](/docs/Crypto/hmacSHA256)
+
+## Try it
+
+<TryIt code={tryItCode} />

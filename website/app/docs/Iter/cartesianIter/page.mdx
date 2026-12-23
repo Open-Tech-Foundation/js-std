@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "console.log([...cartesianIter(['S', 'M'], ['red', 'blue'])]);\n//=> [['S', 'red'], ['S', 'blue'], ['M', 'red'], ['M', 'blue']]";
 export const metadata = {
   title: "cartesianIter — Iter",
   description: "Returns a Generator over every way to take one item from each iterable: their Cartesian product."
@@ -37,3 +39,7 @@ It replaces a nest of `for` loops. The rows are produced one at a time, but the 
 
 - [combinationsIter](/docs/Iter/combinationsIter)
 - [zipIter](/docs/Iter/zipIter)
+
+## Try it
+
+<TryIt code={tryItCode} />

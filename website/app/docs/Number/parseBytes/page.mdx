@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "console.log(parseBytes('10 MB')); //=> 10000000\n\nconsole.log(parseBytes('1.5 KiB')); //=> 1536";
 export const metadata = {
   title: "parseBytes — Number",
   description: "Parses a human-readable size into a number of bytes, the reverse of formatBytes."
@@ -39,3 +41,7 @@ parseBytes('512') //=> 512
 ## Related
 
 - [formatBytes](/docs/Number/formatBytes)
+
+## Try it
+
+<TryIt code={tryItCode} />

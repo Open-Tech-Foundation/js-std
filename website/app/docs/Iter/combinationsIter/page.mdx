@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "console.log([...combinationsIter(['a', 'b', 'c'], 2)]);\n//=> [['a', 'b'], ['a', 'c'], ['b', 'c']]";
 export const metadata = {
   title: "combinationsIter — Iter",
   description: "Returns a Generator over every way to choose size items, ignoring order."
@@ -40,3 +42,7 @@ Items are told apart by position, so a repeated value gives repeated combination
 
 - [permutationsIter](/docs/Iter/permutationsIter)
 - [cartesianIter](/docs/Iter/cartesianIter)
+
+## Try it
+
+<TryIt code={tryItCode} />

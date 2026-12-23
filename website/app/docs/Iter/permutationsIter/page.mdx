@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "for (const order of permutationsIter(['a', 'b', 'c'])) {\n  console.log(order.join(''));\n}\n//=> abc\n//=> acb\n//=> bac\n//=> bca\n//=> cab\n//=> cba";
 export const metadata = {
   title: "permutationsIter — Iter",
   description: "Returns a Generator over every way to arrange size of the items."
@@ -40,3 +42,7 @@ Items are told apart by position, so a repeated value gives repeated arrangement
 
 - [combinationsIter](/docs/Iter/combinationsIter)
 - [cartesianIter](/docs/Iter/cartesianIter)
+
+## Try it
+
+<TryIt code={tryItCode} />

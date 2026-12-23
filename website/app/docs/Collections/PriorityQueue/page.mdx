@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "const queue = new PriorityQueue([3, 1, 2]);\n\nconsole.log(queue.pop()); //=> 1\nconsole.log(queue.peek()); //=> 2\n\nconst jobs = new PriorityQueue([], {\n  compare: (a, b) => b.priority - a.priority, // highest first\n});\n\njobs.push({ name: 'email', priority: 1 });\njobs.push({ name: 'payment', priority: 9 });\n\nconsole.log(jobs.pop().name); //=> 'payment'";
 export const metadata = {
   title: "PriorityQueue — Collections",
   description: "A queue that always gives back its first item in order, whatever order they were added in."
@@ -55,3 +57,7 @@ jobs.pop() //=> { name: 'payment', priority: 9 }
 
 - [Deque](/docs/Collections/Deque)
 - [sortBy](/docs/Array/sortBy)
+
+## Try it
+
+<TryIt code={tryItCode} />

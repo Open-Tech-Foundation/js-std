@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "const files = ['file10', 'file2', 'file1'];\n\nconsole.log([...files].sort((a, b) => naturalCompare(a, b)));\n//=> ['file1', 'file2', 'file10']\n\nconsole.log([...files].sort());\n//=> ['file1', 'file10', 'file2']";
 export const metadata = {
   title: "naturalCompare — String",
   description: "Compares two strings the way a person would order them, so file2 comes before file10."
@@ -40,3 +42,7 @@ Each run of digits is compared as a whole number, however long it is. A `-` or a
 ## Related
 
 - [sort](/docs/Array/sort)
+
+## Try it
+
+<TryIt code={tryItCode} />

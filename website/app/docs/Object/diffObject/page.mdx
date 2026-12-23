@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "const before = { name: 'Ada', tags: ['math'] };\nconst after = { name: 'Ada', tags: ['code'], active: true };\n\nfor (const change of diffObject(before, after)) {\n  console.log(change.type, change.path.join('.'));\n}\n//=> change tags.0\n//=> add active";
 export const metadata = {
   title: "diffObject — Object",
   description: "Lists what changed between two values, with the path to each change."
@@ -45,3 +47,7 @@ diffObject({ a: 1, b: { c: 2 } }, { a: 1, b: { c: 3 }, d: 4 })
 
 - [isEqual](/docs/Assert/isEqual)
 - [set](/docs/Object/set)
+
+## Try it
+
+<TryIt code={tryItCode} />

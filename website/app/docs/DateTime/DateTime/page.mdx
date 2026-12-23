@@ -1,5 +1,5 @@
 import TryIt from '../../../components/TryIt.jsx';
-export const tryItCode = "import { DateTime } from '@opentf/std';\n\nconsole.log(new DateTime('2026-07-29T14:30:00', { timeZone: 'Asia/Kolkata' }).format('yyyy-MM-dd HH:mm ZZ'));\n//=> '2026-07-29 14:30 +05:30'";
+export const tryItCode = "const dt = new DateTime('2026-07-29T14:30:00', { timeZone: 'Asia/Kolkata' });\n\nconsole.log(dt.format('yyyy-MM-dd HH:mm ZZ')); //=> '2026-07-29 14:30 +05:30'\n\nconst due = DateTime.parse('31/12/2026', 'dd/MM/yyyy', { timeZone: 'Asia/Kolkata' });\n\nconsole.log(due.quarter); //=> 4\nconsole.log(due.isSame(dt, 'year')); //=> true\nconsole.log(due.toRelative('en', { relativeTo: dt })); //=> 'in 5 months'";
 import { Callout } from "@opentf/afw-docs";
 import CheckIcon from "../../../components/CheckIcon.jsx";
 import CrossIcon from "../../../components/CrossIcon.jsx";

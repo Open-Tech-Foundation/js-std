@@ -1,3 +1,5 @@
+import TryIt from '../../../components/TryIt.jsx';
+export const tryItCode = "const queue = new Deque(['a', 'b']);\n\nqueue.push('c');\n\nconsole.log(queue.shift()); //=> 'a'\nconsole.log(queue.at(-1)); //=> 'c'\nconsole.log([...queue]); //=> ['b', 'c']";
 export const metadata = {
   title: "Deque — Collections",
   description: "A double-ended queue that adds and removes at either end in constant time."
@@ -46,3 +48,7 @@ queue.at(-1) //=> 'c'
 ## Related
 
 - [PriorityQueue](/docs/Collections/PriorityQueue)
+
+## Try it
+
+<TryIt code={tryItCode} />
