@@ -12,6 +12,7 @@
 - `DateTime`'s `startOf` and `endOf` take `weekStartsOn`, so a week can start on Sunday (`7`) or any other day. The default is still Monday.
 - `DateTime` now knows quarters: a `quarter` getter, `'quarter'` in `startOf`, `endOf` and `diff`, `quarters` in `add`, `subtract` and `range`, and a `Q` format token. An unquoted `Q` in a `format` pattern used to be printed as it was; write `'Q'` in quotes for the letter.
 - Added `isSame` to `DateTime`, which tells whether two dates fall in the same day, week, month or other unit.
+- Added `toRelative` to `DateTime`, for text such as `3 months ago`, `in 2 days` or, with `numeric: 'auto'`, `yesterday`.
 - Added `naturalCompare`, which orders `file2` before `file10`.
 - Added `parseBytes`, the reverse of `formatBytes`.
 - Added `combinationsIter`, which lazily yields every way to choose some of the items.

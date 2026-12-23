@@ -37,6 +37,7 @@ import type {
   Crc32Options,
   DateTimePeriod,
   DateTimeRangeOptions,
+  DateTimeRelativeOptions,
   DateTimeShift,
   DeepReadonly,
   EncodeBase32Options,
@@ -599,6 +600,12 @@ accepts<DateTime>(DateTime.now().startOf('week', weekOpts));
 const period: DateTimePeriod = 'quarter';
 const shift: DateTimeShift = { quarters: 1 };
 accepts<DateTime>(DateTime.now().add(shift).startOf(period));
+const relativeOpts: DateTimeRelativeOptions = {
+  relativeTo: DateTime.now(),
+  unit: 'quarter',
+  numeric: 'auto',
+};
+accepts<string>(DateTime.now().toRelative('en', relativeOpts));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

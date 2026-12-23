@@ -77,6 +77,15 @@ export interface WeekOptions {
   weekStartsOn?: number;
 }
 
+/** Options for `DateTime.toRelative`, along with those of `Intl`. */
+export interface DateTimeRelativeOptions
+  extends Intl.RelativeTimeFormatOptions {
+  /** The point to measure from. Defaults to now. */
+  relativeTo?: DateTime;
+  /** The unit to use. Defaults to the largest one with a whole step in it. */
+  unit?: Exclude<DateTimePeriod, 'millisecond'>;
+}
+
 /** Options for `DateTime.range`. */
 export interface DateTimeRangeOptions {
   /** How far apart the values are. Defaults to one day. Negative to go back. */

@@ -37,6 +37,7 @@ Parsing is strict ISO-8601 and throws a `RangeError` rather than yielding an `In
 - `compare(other)`, `equals(other)`, `isBefore(other)`, `isAfter(other)`, `isBetween(start, end)`.
 - `isSame(other, unit, { weekStartsOn }?)` — whether both fall in the same unit, in this instance's zone.
 - `format(pattern, locale?)`, `toLocaleString(locale?, options?)`.
+- `toRelative(locale?, { relativeTo, unit, numeric, style }?)` — text such as `3 months ago`, measured from now by default.
 - `toISOString()`, `toJSON()`, `toString()`, `toDate()`, `valueOf()`, `toTemporal()`.
 
 Units are `'year'`, `'quarter'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` and `'millisecond'`.

@@ -10,6 +10,7 @@ import {
   toCivil,
   utcFromParts,
 } from './civil';
+import { englishRelative, relativeFormatter } from './durationIntl';
 import formatTokens from './formatTokens';
 import { getTemporal, hasTemporal } from './hasTemporal';
 import parseISO from './parseISO';
@@ -19,6 +20,7 @@ import type {
   DateTimeOptions,
   DateTimePeriod,
   DateTimeRangeOptions,
+  DateTimeRelativeOptions,
   DateTimeShift,
   WeekOptions,
 } from './types';
@@ -105,6 +107,16 @@ function resolveFields(input: DateTimeFields): Required<DateTimeFields> {
     millisecond: input.millisecond ?? 0,
   });
 }
+
+/** The units `toRelative` picks from. Weeks and quarters only when asked for. */
+const RELATIVE_UNITS = [
+  'year',
+  'month',
+  'day',
+  'hour',
+  'minute',
+  'second',
+] as const;
 
 /**
  * An immutable date and time in an IANA time zone.
@@ -843,6 +855,57 @@ export default class DateTime {
       ...options,
       timeZone: options.timeZone ?? this.zone,
     }).format(new Date(this.ms));
+  }
+
+  /**
+   * How far away this is, in words: `3 months ago`, `in 2 days`.
+   *
+   * It uses the largest unit with a whole step in it and drops the rest, so 23
+   * months is `1 year ago`. Weeks and quarters are used only when named in
+   * `unit`. Without `Intl.RelativeTimeFormat` the text is English.
+   *
+   * With `numeric: 'auto'` the locale may use a word such as `yesterday`. That
+   * goes by the calendar, in this instance's time zone, and is used only where
+   * it is true: 47 hours ago can be `1 day ago` without having been yesterday.
+   */
+  toRelative(locale?: string, options: DateTimeRelativeOptions = {}): string {
+    const { relativeTo = DateTime.now(), unit, ...intl } = options;
+
+    if (!(relativeTo instanceof DateTime)) {
+      throw new TypeError('The relativeTo option must be a DateTime.');
+    }
+
+    if ((unit as DateTimePeriod) === 'millisecond') {
+      throw new RangeError('The unit must be a second or longer.');
+    }
+
+    const from = relativeTo.withTimeZone(this.zone);
+    const whole = (candidate: DateTimePeriod) =>
+      Math.trunc(this.diff(from, candidate));
+    const chosen =
+      unit ??
+      RELATIVE_UNITS.find((candidate) => whole(candidate) !== 0) ??
+      'second';
+
+    let value = whole(chosen);
+
+    if (intl.numeric === 'auto' && MS[chosen] === undefined) {
+      const steps = this.startOf(chosen).diff(from.startOf(chosen), chosen);
+
+      if (unit !== undefined) {
+        value = steps;
+      } else if (steps !== value) {
+        intl.numeric = 'always';
+      }
+    }
+
+    // Adding zero turns the `-0` that truncating can leave into `0`.
+    value += 0;
+
+    return (
+      relativeFormatter(locale, intl)?.format(value, chosen) ??
+      englishRelative(value, chosen)
+    );
   }
 
   /**

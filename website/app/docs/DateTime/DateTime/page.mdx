@@ -90,6 +90,7 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | `isBetween(start, end)`  | `boolean`  | Inclusive of both bounds.                             |
 | `format(pattern, locale?)` | `string` | Token formatting.                                     |
 | `toLocaleString(locale?, options?)` | `string` | Localised, via `Intl`.                   |
+| `toRelative(locale?, options?)` | `string` | Text such as `3 months ago`. See below. |
 | `toISOString()` `toJSON()` `toString()` | `string` | Round-trippable ISO form.        |
 | `toDate()`               | `Date`     | The same instant as a `Date`.                         |
 | `toTemporal()`           | `Temporal.ZonedDateTime` | Requires Temporal.                      |
@@ -144,6 +145,23 @@ const now = DateTime.now('Asia/Kolkata');
 now.isSame(dt, 'day');                      // today, in India
 now.isSame(dt, 'week', { weekStartsOn: 7 }); // this week, starting on Sunday
 ```
+
+## Relative time
+
+`toRelative` says how far away a date is, measured from now unless `relativeTo` is given:
+
+```ts
+const relativeTo = new DateTime('2026-07-29T12:00');
+const at = (iso) => new DateTime(iso);
+
+at('2026-04-20').toRelative('en', { relativeTo });       //=> '3 months ago'
+at('2026-07-31T12:00').toRelative('fr', { relativeTo }); //=> 'dans 2 jours'
+
+at('2026-07-28T09:00').toRelative('en', { relativeTo, numeric: 'auto' }); //=> 'yesterday'
+at('2026-07-08').toRelative('en', { relativeTo, unit: 'week' });          //=> '3 weeks ago'
+```
+
+It uses the largest unit with a whole step in it and drops the rest. Weeks and quarters are used only when named in `unit`. Words such as `yesterday` go by the calendar in the instance's own time zone.
 
 ## Time zones and DST
 

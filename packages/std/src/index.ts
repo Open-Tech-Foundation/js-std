@@ -261,6 +261,7 @@ export type {
   DateTimeOptions,
   DateTimePeriod,
   DateTimeRangeOptions,
+  DateTimeRelativeOptions,
   DateTimeShift,
   DateTimeUnit,
   Disambiguation,

@@ -1,5 +1,5 @@
 import LruCache from '../cache/LruCache';
-import type { DateTimeUnit, DurationLike } from './types';
+import type { DateTimePeriod, DateTimeUnit, DurationLike } from './types';
 import { PLURAL, UNITS } from './units';
 
 /**
@@ -107,17 +107,6 @@ const SHORT: Record<DateTimeUnit, [string, string]> = {
   millisecond: ['ms', 'ms'],
 };
 
-const LONG: Record<DateTimeUnit, string> = {
-  year: 'year',
-  month: 'month',
-  week: 'week',
-  day: 'day',
-  hour: 'hour',
-  minute: 'minute',
-  second: 'second',
-  millisecond: 'millisecond',
-};
-
 /** The English stand-in for `Intl.DurationFormat`. Zero fields are omitted. */
 export function englishDuration(fields: Required<DurationLike>): string {
   const parts: string[] = [];
@@ -136,8 +125,8 @@ export function englishDuration(fields: Required<DurationLike>): string {
 }
 
 /** The English stand-in for `Intl.RelativeTimeFormat`, in its `always` style. */
-export function englishRelative(value: number, unit: DateTimeUnit): string {
-  const name = `${LONG[unit]}${Math.abs(value) === 1 ? '' : 's'}`;
+export function englishRelative(value: number, unit: DateTimePeriod): string {
+  const name = `${unit}${Math.abs(value) === 1 ? '' : 's'}`;
 
   return value < 0 ? `${Math.abs(value)} ${name} ago` : `in ${value} ${name}`;
 }
