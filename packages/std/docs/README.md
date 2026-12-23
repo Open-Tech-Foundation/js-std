@@ -209,6 +209,7 @@
 - [uniqueIterAsync](./Iter/uniqueIterAsync.md)
 - [zipIter](./Iter/zipIter.md)
 - [zipIterAsync](./Iter/zipIterAsync.md)
+- [combinationsIter](./Iter/combinationsIter.md)
 
 ## Json
 

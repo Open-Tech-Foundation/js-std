@@ -440,6 +440,7 @@ export { default as nthIter } from './iter/nthIter';
 export { default as countIter } from './iter/countIter';
 export { default as chunkIter } from './iter/chunkIter';
 export { default as zipIter } from './iter/zipIter';
+export { default as combinationsIter } from './iter/combinationsIter';
 export { default as uniqueIter } from './iter/uniqueIter';
 export { default as concatIter } from './iter/concatIter';
 export { default as takeIterAsync } from './iter/takeIterAsync';

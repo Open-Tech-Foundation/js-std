@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "combinationsIter — Iter",
+  description: "Returns a Generator over every way to choose size items, ignoring order."
+};
+
+# combinationsIter
+
+🎲 Returns a Generator over every way to choose `size` items, ignoring order.
+
+## Syntax
+
+```ts
+import { combinationsIter } from '@opentf/std';
+combinationsIter<T>(iterable: Iterable<T>, size: number): Generator<T[]>;
+```
+
+## Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| iterable | `Iterable<T>` | The items to choose from. |
+| size | `number` | How many to choose. |
+
+## Returns
+
+A new generator of combinations.
+
+Throws a `RangeError` if `size` is not a non-negative integer.
+
+Items are told apart by position, so a repeated value gives repeated combinations. They are produced one at a time, because their number grows very fast.
+
+## Examples
+
+```ts
+[...combinationsIter(['a', 'b', 'c'], 2)]
+//=> [['a', 'b'], ['a', 'c'], ['b', 'c']]
+```
+
+## Related
+
+- [permutationsIter](/docs/Iter/permutationsIter)
+- [cartesianIter](/docs/Iter/cartesianIter)

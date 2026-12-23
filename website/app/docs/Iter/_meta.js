@@ -7,6 +7,7 @@ export default {
   uniqueIterAsync: 'uniqueIterAsync',
   zipIter: 'zipIter',
   zipIterAsync: 'zipIterAsync',
+  combinationsIter: 'combinationsIter',
   countIter: 'countIter',
   countIterAsync: 'countIterAsync',
   dropIter: 'dropIter',
