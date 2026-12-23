@@ -1,0 +1,39 @@
+export const metadata = {
+  title: "cartesianIter — Iter",
+  description: "Returns a Generator over every way to take one item from each iterable: their Cartesian product."
+};
+
+# cartesianIter
+
+✖️ Returns a Generator over every way to take one item from each iterable: their Cartesian product.
+
+## Syntax
+
+```ts
+import { cartesianIter } from '@opentf/std';
+cartesianIter(...iterables: Iterable<unknown>[]): Generator<unknown[]>; // rows are typed per source
+```
+
+## Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| iterables | `Iterable[]` | The source iterables. They must be finite. |
+
+## Returns
+
+A new generator of rows, with the last iterable turning fastest.
+
+It replaces a nest of `for` loops. The rows are produced one at a time, but the sources are read into memory first. If any of them is empty there are no rows.
+
+## Examples
+
+```ts
+[...cartesianIter(['S', 'M'], ['red', 'blue'])]
+//=> [['S', 'red'], ['S', 'blue'], ['M', 'red'], ['M', 'blue']]
+```
+
+## Related
+
+- [combinationsIter](/docs/Iter/combinationsIter)
+- [zipIter](/docs/Iter/zipIter)

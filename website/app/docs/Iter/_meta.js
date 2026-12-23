@@ -9,6 +9,7 @@ export default {
   zipIterAsync: 'zipIterAsync',
   combinationsIter: 'combinationsIter',
   permutationsIter: 'permutationsIter',
+  cartesianIter: 'cartesianIter',
   countIter: 'countIter',
   countIterAsync: 'countIterAsync',
   dropIter: 'dropIter',

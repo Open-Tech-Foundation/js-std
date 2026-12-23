@@ -104,6 +104,7 @@ import {
   PriorityQueue,
   TtlCache,
   batchRun,
+  cartesianIter,
   color,
   colorGrayscale,
   colorInvert,
@@ -597,3 +598,5 @@ accepts<StreamToTextOptions>({ maxBytes: 1 });
 accepts<StreamToBytesOptions>({ maxBytes: 1 });
 accepts<StreamToArrayOptions>({ maxItems: 1 });
 accepts<StreamToLinesOptions>({ maxLineLength: 1 });
+const product = cartesianIter(['a'], [1]);
+assertType<Equals<typeof product, Generator<[string, number]>>>();
