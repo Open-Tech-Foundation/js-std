@@ -57,6 +57,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Install esdev
+        env:
+          # The installer asks GitHub's API for the latest release. Without a token
+          # a shared runner's address runs into its limit of 60 requests an hour.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
@@ -106,6 +110,10 @@ jobs:
           path: packages/std/__tests__/_matrix/bundle
 
       - name: Setup ES-Dev
+        env:
+          # The installer asks GitHub's API for the latest release. Without a token
+          # a shared runner's address runs into its limit of 60 requests an hour.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
@@ -124,6 +132,10 @@ jobs:
 
       - name: Setup ES-Runtime
         if: matrix.engine == 'esrun'
+        env:
+          # The installer asks GitHub's API for the latest release. Without a token
+          # a shared runner's address runs into its limit of 60 requests an hour.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esrun
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
@@ -169,6 +181,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup ES-Dev
+        env:
+          # The installer asks GitHub's API for the latest release. Without a token
+          # a shared runner's address runs into its limit of 60 requests an hour.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
