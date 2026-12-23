@@ -34,6 +34,7 @@ import type {
   ColorSourceFormat,
   ColorWCAGLevelOptions,
   ConcurrencyOptions,
+  Crc32Options,
   DateTimeRangeOptions,
   DeepReadonly,
   EncodeBase32Options,
@@ -111,6 +112,7 @@ import {
   colorIsReadable,
   colorLighten,
   colorMix,
+  crc32,
   deepFreeze,
   diffObject,
   encodeBase32,
@@ -587,6 +589,8 @@ accepts<string | undefined>(new Deque(['a']).shift());
 accepts<ObjectChange[]>(diffObject({ a: 1 }, { a: 2 }));
 const naturalOpts: NaturalCompareOptions = { locale: 'sv' };
 accepts<-1 | 0 | 1>(naturalCompare('a', 'b', naturalOpts));
+const crcOpts: Crc32Options = { previous: 1 };
+accepts<number>(crc32('a', crcOpts));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

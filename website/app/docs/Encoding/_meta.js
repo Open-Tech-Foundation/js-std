@@ -10,6 +10,7 @@ export default {
   encodeHex: 'encodeHex',
   decodeHex: 'decodeHex',
   isUtf8: 'isUtf8',
+  crc32: 'crc32',
   stringToBytes: 'stringToBytes',
   bytesToString: 'bytesToString',
   parseQueryString: 'parseQueryString',
