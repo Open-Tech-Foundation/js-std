@@ -12,6 +12,7 @@
 - `DateTime` now says that `Intl.DateTimeFormat` is missing on a runtime without it, instead of `Invalid time zone: UTC`. The docs no longer say `DateTime` works on LLRT, whose release builds dropped `Intl` in 0.10.
 - Fixed the Runtime Matrix workflow: its test harness now has `test.each`, specs no longer crash the whole bundle on a runtime without `Intl`, and the LLRT and ES-Runtime failures are diagnosed.
 - Fixed CI failing at random while installing `esdev`, by passing the workflow's token to the installer.
+- Fixed the website build failing at random on Cloudflare, by pinning the `esdev` version in `scripts/build-site.sh`.
 
 ## [0.21.0] - 2026-12-23
 

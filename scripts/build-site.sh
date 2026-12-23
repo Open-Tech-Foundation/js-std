@@ -1,17 +1,22 @@
 #!/usr/bin/env bash
 #
 # Builds the website into website/dist on a fresh Linux or macOS host:
-# installs esdev from the ES-Runtime release (or ESDEV_VERSION), installs the
+# installs the esdev release pinned below (or ESDEV_VERSION), installs the
 # site's packages, and runs its build. Written for Cloudflare Workers Builds:
 #
 #   Root directory      website
 #   Build command       bash ../scripts/build-site.sh
 #   Deploy command      npx wrangler deploy
 #   Variables           SKIP_DEPENDENCY_INSTALL=1   (this script installs)
-#                       GITHUB_TOKEN=<read-only>    (optional; see install.sh)
 #
-#   ESDEV_VERSION=0.24.0  build with that esdev release instead of the newest
+#   ESDEV_VERSION=0.24.0  build with that esdev release instead of the pinned one
 set -euo pipefail
+
+# Pinned, so a new esdev cannot break a deploy, and so the installer need not ask
+# GitHub's API for the newest one: that is limited to 60 requests an hour for each
+# address, which the builds sharing Cloudflare's can use up. Bump it along with
+# the site's framework.
+export ESDEV_VERSION="${ESDEV_VERSION:-0.33.0}"
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 site="$repo_root/website"
