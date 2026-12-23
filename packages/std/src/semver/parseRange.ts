@@ -25,7 +25,9 @@ const PARTIAL_REGEX =
 
 const OPERATOR_REGEX = /^(~>|[~^]|>=|<=|[><=])?(.*)$/;
 
-const HYPHEN_REGEX = /^(.+?)\s+-\s+(.+)$/;
+// Expects white space already collapsed to single spaces; matching `\s+` here
+// would backtrack quadratically on a long run.
+const HYPHEN_REGEX = /^(.+?) - (.+)$/;
 
 function segment(value: string | undefined): number | null {
   if (value === undefined || value === 'x' || value === 'X' || value === '*') {
@@ -342,7 +344,7 @@ class Builder {
   }
 
   set(group: string): Comparator[] {
-    const trimmed = group.trim();
+    const trimmed = group.trim().replace(/\s+/g, ' ');
 
     if (trimmed === '') {
       return [any()];

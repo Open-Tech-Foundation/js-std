@@ -464,6 +464,19 @@ describe('semverSatisfies', () => {
     expect(semverSatisfies('3.0.0', '1.2.3 - 2')).toBe(false);
   });
 
+  test('hyphen ranges accept any white space around the hyphen', () => {
+    expect(semverSatisfies('2.0.0', '1.2.3 \t -  \n 2.3.4')).toBe(true);
+    expect(semverSatisfies('2.3.5', '1.2.3 \t -  \n 2.3.4')).toBe(false);
+  });
+
+  // Sized so the backtracking pattern took seconds.
+  test('long white space runs are parsed quickly', () => {
+    const start = performance.now();
+    const gap = ' '.repeat(150_000);
+    expect(semverSatisfies('1.2.3', `>=1.0.0${gap}<2.0.0`)).toBe(true);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   test('withholds pre-releases from ranges that did not ask for one', () => {
     expect(semverSatisfies('2.0.0-alpha', '>=1.0.0')).toBe(false);
     expect(semverSatisfies('2.0.0-alpha', '^1.2.3')).toBe(false);

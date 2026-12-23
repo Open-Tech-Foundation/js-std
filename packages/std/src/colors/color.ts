@@ -447,8 +447,11 @@ function normalize(input: ColorInput, from?: ColorSourceFormat): RGBA | null {
     if (COLOR_NAMES[s]) return hexToRgba(COLOR_NAMES[s]);
     if (s.startsWith('#')) return hexToRgba(s);
 
+    // Every number must contain a digit. If one could be empty, the `\s`
+    // quantifiers around it would be adjacent and a long run of white space
+    // would backtrack polynomially (CWE-1333).
     const rgbMatch = s.match(
-      /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d*(?:\.\d+)?)\s*)?\)$/,
+      /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d+(?:\.\d+)?|\.\d+)\s*)?\)$/,
     );
     if (rgbMatch) {
       return {
@@ -463,7 +466,7 @@ function normalize(input: ColorInput, from?: ColorSourceFormat): RGBA | null {
     }
 
     const hslMatch = s.match(
-      /^hsla?\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*(?:,\s*(\d*(?:\.\d+)?)\s*)?\)$/,
+      /^hsla?\(\s*(\d+)\s*,\s*(\d+)%\s*,\s*(\d+)%\s*(?:,\s*(\d+(?:\.\d+)?|\.\d+)\s*)?\)$/,
     );
     if (hslMatch) {
       return hslToRgba(
@@ -478,7 +481,7 @@ function normalize(input: ColorInput, from?: ColorSourceFormat): RGBA | null {
     }
 
     const oklchMatch = s.match(
-      /^oklch\(\s*(\d*(?:\.\d+)?)\s+(\d*(?:\.\d+)?)\s+(\d*(?:\.\d+)?)\s*(?:\/\s*(\d*(?:\.\d+)?)\s*)?\)$/,
+      /^oklch\(\s*(\d+(?:\.\d+)?|\.\d+)\s+(\d+(?:\.\d+)?|\.\d+)\s+(\d+(?:\.\d+)?|\.\d+)\s*(?:\/\s*(\d+(?:\.\d+)?|\.\d+)\s*)?\)$/,
     );
     if (oklchMatch) {
       return oklchToRgba(

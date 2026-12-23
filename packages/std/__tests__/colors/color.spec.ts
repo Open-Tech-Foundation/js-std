@@ -262,4 +262,43 @@ describe('Colors > color', () => {
       );
     });
   });
+
+  describe('Malformed strings', () => {
+    test.each([
+      'oklch()',
+      'oklch(  )',
+      'oklch(0.5  )',
+      'oklch(0.5 0.1 )',
+      'oklch(0.5 0.1 20 / )',
+      'rgb(1, 2, 3, )',
+      'rgba(1, 2, 3,)',
+      'hsl(1, 2%, 3%, )',
+    ])('rejects a missing number: %s', (value) => {
+      expect(() => color({ value, to: 'rgba' })).toThrow('Invalid Color');
+    });
+
+    test('accepts numbers without a leading zero and extra white space', () => {
+      const expected = color({ value: 'oklch(0.5 0.1 20 / 0.5)', to: 'rgba' });
+      expect(
+        color({ value: 'oklch(  .5 \n\t .1    20  /  .5  )', to: 'rgba' }),
+      ).toBe(expected);
+      expect(color({ value: 'rgba( 1 , 2 , 3 , .5 )', to: 'rgba' })).toBe(
+        'rgba(1, 2, 3, 0.5)',
+      );
+      expect(color({ value: 'hsla( 0 , 100% , 50% , .5 )', to: 'rgba' })).toBe(
+        'rgba(255, 0, 0, 0.5)',
+      );
+    });
+
+    // Sized so the backtracking patterns took seconds; now a few ms at most.
+    test.each([
+      ['oklch', `oklch(${'\n'.repeat(400)}x`],
+      ['rgb', `rgb(1,2,3,${' '.repeat(150_000)}x`],
+      ['hsl', `hsl(1,2%,3%,${' '.repeat(150_000)}x`],
+    ])('rejects long white space runs quickly: %s', (_name, value) => {
+      const start = performance.now();
+      expect(() => color({ value, to: 'hex' })).toThrow('Invalid Color');
+      expect(performance.now() - start).toBeLessThan(500);
+    });
+  });
 });
