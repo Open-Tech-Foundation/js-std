@@ -279,6 +279,7 @@
 - [toSet](./Object/toSet.md)
 - [toUnset](./Object/toUnset.md)
 - [unflattenObject](./Object/unflattenObject.md)
+- [diffObject](./Object/diffObject.md)
 - [unset](./Object/unset.md)
 
 ## Semver

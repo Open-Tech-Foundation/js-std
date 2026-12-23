@@ -22,5 +22,6 @@ export default {
   toSet: 'toSet',
   toUnset: 'toUnset',
   unflattenObject: 'unflattenObject',
+  diffObject: 'diffObject',
   unset: 'unset',
 };

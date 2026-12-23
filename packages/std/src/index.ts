@@ -237,6 +237,8 @@ export { default as deepFreeze } from './object/deepFreeze';
 export type { DeepReadonly } from './object/deepFreeze';
 export { default as flattenObject } from './object/flattenObject';
 export { default as unflattenObject } from './object/unflattenObject';
+export { default as diffObject } from './object/diffObject';
+export type { ObjectChange } from './object/diffObject';
 
 // Assert
 export { default as isEmpty } from './assert/isEmpty';

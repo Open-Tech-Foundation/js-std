@@ -55,6 +55,7 @@ import type {
   MemoizeRunOptions,
   MoveOptions,
   OKLCH,
+  ObjectChange,
   OrderTuples,
   OrderType,
   PaceRunFn,
@@ -107,6 +108,7 @@ import {
   colorLighten,
   colorMix,
   deepFreeze,
+  diffObject,
   encodeBase32,
   encodeBase64Url,
   flatten,
@@ -576,6 +578,7 @@ const queueOpts: PriorityQueueOptions<{ p: number }> = {
 };
 accepts<{ p: number } | undefined>(new PriorityQueue([], queueOpts).pop());
 accepts<string | undefined>(new Deque(['a']).shift());
+accepts<ObjectChange[]>(diffObject({ a: 1 }, { a: 2 }));
 accepts<StreamToTextOptions>({ maxBytes: 1 });
 accepts<StreamToBytesOptions>({ maxBytes: 1 });
 accepts<StreamToArrayOptions>({ maxItems: 1 });
