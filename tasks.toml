@@ -1,8 +1,9 @@
 [workspace]
 members = ["packages/*", "website"]
 
+# A library has nothing for `esdev start` to serve; the inner loop is the tests.
 [tasks.dev]
-run = "esdev start"
+run = "esdev test --watch"
 dir = "packages/std"
 
 [tasks."dev:website"]

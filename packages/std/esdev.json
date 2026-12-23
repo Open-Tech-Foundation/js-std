@@ -5,14 +5,13 @@
         "entry": "src",
         "lib": true,
         "format": ["esm", "cjs"],
-        "outdir": "dist",
-        "dts-bundle": true,
+        "outDir": "dist",
+        "dtsBundle": true,
         "minify": true,
         "sourcemap": true,
         "assets": ["README.md", "LICENSE", "docs"]
       }
     }
   },
-  "dev": { "serve": "dist" },
   "test": { "jobs": 4 }
 }

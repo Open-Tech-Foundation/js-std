@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Moved `packages/std/esdev.json` to the key names `esdev` 0.29+ requires (`outDir`, `dtsBundle`) and dropped the removed `dev.serve`, which made `esdev` refuse to run. `tsr dev` now runs the tests in watch mode, since a library has nothing for `esdev start` to serve.
 - Added a `SECURITY.md` with the private reporting address, linked from `CONTRIBUTING.md`, and replaced the security page's outdated `0.18.x` supported-versions table with one that follows the latest minor release.
 - `color()` and the helpers built on it now throw `Invalid Color` for strings with a missing number, such as `oklch(  )` or `rgb(1, 2, 3, )`. These previously parsed, producing `NaN` channels or alpha.
 - Added an "Out of Scope" section to the website homepage stating what `@opentf/std` deliberately does not provide: functional programming abstractions, validation utilities, and runtime-specific helpers.
