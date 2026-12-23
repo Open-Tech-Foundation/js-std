@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "permutationsIter — Iter",
+  description: "Returns a Generator over every way to arrange size of the items."
+};
+
+# permutationsIter
+
+🔀 Returns a Generator over every way to arrange `size` of the items.
+
+## Syntax
+
+```ts
+import { permutationsIter } from '@opentf/std';
+permutationsIter<T>(iterable: Iterable<T>, size?: number): Generator<T[]>;
+```
+
+## Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| iterable | `Iterable<T>` | The items to arrange. |
+| size | `number` | How many to use each time. Defaults to all of them. |
+
+## Returns
+
+A new generator of permutations.
+
+Throws a `RangeError` if `size` is not a non-negative integer.
+
+Items are told apart by position, so a repeated value gives repeated arrangements. They are produced one at a time, because their number grows very fast: 13 items have over six billion.
+
+## Examples
+
+```ts
+[...permutationsIter(['a', 'b', 'c'], 2)]
+//=> [['a', 'b'], ['a', 'c'], ['b', 'a'], ['b', 'c'], ['c', 'a'], ['c', 'b']]
+```
+
+## Related
+
+- [combinationsIter](/docs/Iter/combinationsIter)
+- [cartesianIter](/docs/Iter/cartesianIter)

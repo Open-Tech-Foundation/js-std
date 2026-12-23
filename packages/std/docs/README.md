@@ -210,6 +210,7 @@
 - [zipIter](./Iter/zipIter.md)
 - [zipIterAsync](./Iter/zipIterAsync.md)
 - [combinationsIter](./Iter/combinationsIter.md)
+- [permutationsIter](./Iter/permutationsIter.md)
 
 ## Json
 
