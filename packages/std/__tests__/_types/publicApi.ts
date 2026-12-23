@@ -96,6 +96,7 @@ import type {
   WordWrapOptions,
 } from '../../src';
 import {
+  Deque,
   PriorityQueue,
   TtlCache,
   batchRun,
@@ -574,6 +575,7 @@ const queueOpts: PriorityQueueOptions<{ p: number }> = {
   compare: (a, b) => a.p - b.p,
 };
 accepts<{ p: number } | undefined>(new PriorityQueue([], queueOpts).pop());
+accepts<string | undefined>(new Deque(['a']).shift());
 accepts<StreamToTextOptions>({ maxBytes: 1 });
 accepts<StreamToBytesOptions>({ maxBytes: 1 });
 accepts<StreamToArrayOptions>({ maxItems: 1 });

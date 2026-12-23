@@ -401,6 +401,7 @@ export { default as concatStreams } from './streams/concatStreams';
 export { default as mergeStreams } from './streams/mergeStreams';
 
 // Collections
+export { default as Deque } from './collections/Deque';
 export { default as PriorityQueue } from './collections/PriorityQueue';
 export type { PriorityQueueOptions } from './collections/PriorityQueue';
 

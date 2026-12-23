@@ -60,6 +60,7 @@
 
 ## Collections
 
+- [Deque](./Collections/Deque.md)
 - [PriorityQueue](./Collections/PriorityQueue.md)
 
 ## Colors
