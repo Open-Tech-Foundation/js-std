@@ -35,6 +35,7 @@ import type {
   ColorWCAGLevelOptions,
   ConcurrencyOptions,
   Crc32Options,
+  DateTimeParseOptions,
   DateTimePeriod,
   DateTimeRangeOptions,
   DateTimeRelativeOptions,
@@ -606,6 +607,12 @@ const relativeOpts: DateTimeRelativeOptions = {
   numeric: 'auto',
 };
 accepts<string>(DateTime.now().toRelative('en', relativeOpts));
+const parseOpts: DateTimeParseOptions = {
+  locale: 'en',
+  timeZone: 'UTC',
+  disambiguation: 'reject',
+};
+accepts<DateTime>(DateTime.parse('2026', 'yyyy', parseOpts));
 const rangeOpts: DateTimeRangeOptions = {
   step: { days: 2 },
   inclusiveEnd: true,

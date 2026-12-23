@@ -14,10 +14,12 @@ import { englishRelative, relativeFormatter } from './durationIntl';
 import formatTokens from './formatTokens';
 import { getTemporal, hasTemporal } from './hasTemporal';
 import parseISO from './parseISO';
+import parsePattern from './parsePattern';
 import type {
   CivilFields,
   DateTimeFields,
   DateTimeOptions,
+  DateTimeParseOptions,
   DateTimePeriod,
   DateTimeRangeOptions,
   DateTimeRelativeOptions,
@@ -231,6 +233,48 @@ export default class DateTime {
   /** The current time, in `timeZone` or UTC. */
   static now(timeZone?: string): DateTime {
     return new DateTime(Date.now(), { timeZone });
+  }
+
+  /**
+   * Reads a string written in the pattern `format` takes.
+   *
+   * It is strict: the whole string has to match, `dd` and `MM` need two digits,
+   * and an impossible date throws rather than rolling over. The pattern must
+   * include a year; a month, day or time it leaves out is the first one. `yy`
+   * reads 69–99 as the 1900s and 00–68 as the 2000s.
+   *
+   * An offset (`ZZ`) fixes the instant and a zone (`zzz`) sets the time zone,
+   * just as in an ISO string. The `Q`, `DDD` and `ww` tokens cannot be read.
+   *
+   * @throws {RangeError} When the string does not match, or the pattern cannot
+   *   be used to parse.
+   * @throws {TypeError} When either argument is not a string.
+   */
+  static parse(
+    input: string,
+    pattern: string,
+    options: DateTimeParseOptions = {},
+  ): DateTime {
+    if (typeof input !== 'string' || typeof pattern !== 'string') {
+      throw new TypeError('The input and pattern must be strings.');
+    }
+
+    const { locale, disambiguation } = options;
+    const { fields, offsetMs, zoneId } = parsePattern(input, pattern, locale);
+    const zone = options.timeZone ?? zoneId ?? 'UTC';
+
+    if (offsetMs !== null) {
+      const utc = new DateTime(fields);
+
+      return new DateTime(utc.ms - offsetMs, { timeZone: zone });
+    }
+
+    const local = new DateTime(fields, {
+      timeZone: zoneId ?? zone,
+      disambiguation,
+    });
+
+    return local.zone === zone ? local : local.withTimeZone(zone);
   }
 
   /** Orders two instances. Suitable as an `Array.prototype.sort` comparator. */

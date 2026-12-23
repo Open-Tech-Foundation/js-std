@@ -13,12 +13,12 @@ import type { CivilFields } from './types';
 
 // Longest token first within each letter group, so `MMMM` is never matched as
 // `MM` followed by `MM`.
-const TOKENS =
+export const TOKENS: RegExp =
   /'([^']*)'|yyyy|yy|MMMM|MMM|MM|M|dd|d|EEEE|EEE|DDD|ww|Q|HH|H|hh|h|mm|m|ss|s|SSS|a|ZZ|Z|zzz/g;
 
 const NAME_FORMATTERS = new LruCache<string, Intl.DateTimeFormat>(100);
 
-function nameFormatter(
+export function nameFormatter(
   locale: string | undefined,
   options: Intl.DateTimeFormatOptions,
 ): Intl.DateTimeFormat {

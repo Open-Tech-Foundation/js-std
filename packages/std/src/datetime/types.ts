@@ -60,6 +60,12 @@ export interface DateTimeOptions {
   disambiguation?: Disambiguation;
 }
 
+/** Options for `DateTime.parse`. */
+export interface DateTimeParseOptions extends DateTimeOptions {
+  /** The language of month and weekday names. Defaults to the runtime's. */
+  locale?: string;
+}
+
 /**
  * Where to anchor a duration that carries calendar units.
  *

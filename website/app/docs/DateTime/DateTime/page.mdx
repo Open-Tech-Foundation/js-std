@@ -56,6 +56,7 @@ new DateTime({ year: 2026, month: 7, day: 29 }, { timeZone: 'Asia/Kolkata' });
 | Member                  | Returns      | Description                                        |
 | ----------------------- | ------------ | -------------------------------------------------- |
 | `DateTime.now(tz?)`     | `DateTime`   | The current time.                                   |
+| `DateTime.parse(input, pattern, options?)` | `DateTime` | Reads a string in a `format` pattern. See below. |
 | `DateTime.compare(a, b)`| `-1 \| 0 \| 1` | Comparator for `Array.prototype.sort`.            |
 | `DateTime.range(start, end, options?)` | `Generator<DateTime>` | Steps from `start` up to, but not including, `end`. |
 | `DateTime.hasTemporal`  | `boolean`    | Whether this runtime provides Temporal.             |
@@ -145,6 +146,25 @@ const now = DateTime.now('Asia/Kolkata');
 now.isSame(dt, 'day');                      // today, in India
 now.isSame(dt, 'week', { weekStartsOn: 7 }); // this week, starting on Sunday
 ```
+
+## Parsing other formats
+
+The constructor takes ISO-8601 only. `DateTime.parse` reads any pattern that `format` can write:
+
+```ts
+DateTime.parse('29/07/2026', 'dd/MM/yyyy').toISOString();
+//=> '2026-07-29T00:00:00.000+00:00[UTC]'
+
+DateTime.parse('Jul 29, 2026 2:30 PM', 'MMM d, yyyy h:mm a', {
+  locale: 'en-US',
+  timeZone: 'America/New_York',
+}).toISOString();
+//=> '2026-07-29T14:30:00.000-04:00[America/New_York]'
+
+DateTime.parse('31/02/2026', 'dd/MM/yyyy'); //=> throws RangeError
+```
+
+It is strict: the whole string has to match, `dd` and `MM` need two digits, and a weekday has to agree with the date. The pattern must include a year; a month, day or time it leaves out is the first one. `yy` reads 69–99 as the 1900s and 00–68 as the 2000s. Set `locale` when the text has month or weekday names, or the runtime's own language is used. The `Q`, `DDD` and `ww` tokens cannot be read.
 
 ## Relative time
 
